@@ -1,17 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { historyEvents } from "@/data/history";
+import { getLocalizedHistory } from "@/data/history";
+import { getMessages } from "@/i18n/messages";
+import type { Locale } from "@/i18n/config";
 
-export function PartyOverviewPage({ prefix }: { prefix: string }) {
+export function PartyOverviewPage({ prefix, locale = "fr" }: { prefix: string; locale?: Locale }) {
+  const t = getMessages(locale);
+  const historyEvents = getLocalizedHistory(locale);
   const milestones = historyEvents.filter((event) =>
     ["2010", "2018", "2024"].includes(event.year),
   );
   const sections = [
-    ["01", "Notre histoire", "Les dates et les étapes qui éclairent notre parcours.", "histoire"],
-    ["02", "Notre vision", "Les convictions qui orientent notre projet pour la nation.", "vision"],
-    ["03", "Présidence nationale", "La présidence et les responsabilités au sein du parti.", "direction"],
-    ["04", "Organisation", "Les structures qui relient le mouvement aux territoires.", "organisation"],
+    ["01", t("party.history"), t("party.historyCopy"), "histoire"],
+    ["02", t("party.vision"), t("party.visionCopy"), "vision"],
+    ["03", t("party.presidence"), t("party.presidenceCopy"), "direction"],
+    ["04", t("party.organization"), t("party.organizationCopy"), "organisation"],
   ];
 
   return (
@@ -156,7 +160,8 @@ export function PartyOverviewPage({ prefix }: { prefix: string }) {
   );
 }
 
-export function HistoryPage({ prefix }: { prefix: string }) {
+export function HistoryPage({ prefix, locale = "fr" }: { prefix: string; locale?: Locale }) {
+  const t = getMessages(locale);
   return (
     <main className="history-experience">
       <section className="history-hero">
@@ -170,7 +175,7 @@ export function HistoryPage({ prefix }: { prefix: string }) {
         <span className="history-hero-caption">Photographie d’illustration</span>
       </section>
       <HistoryOrigins/>
-      <HistoryTimeline/>
+      <HistoryTimeline locale={locale}/>
       <HistoryMilestones/>
       <section className="history-archives">
         <div className="container history-archives-grid">
@@ -202,7 +207,8 @@ function HistoryOrigins() {
   );
 }
 
-function HistoryTimeline() {
+function HistoryTimeline({ locale = "fr" }: { locale?: Locale }) {
+  const historyEvents = getLocalizedHistory(locale);
   return (
     <section className="history-timeline-section">
       <div className="container history-timeline-header">
@@ -245,14 +251,15 @@ function HistoryMilestones() {
   );
 }
 
-export function VisionPage({ prefix }: { prefix: string }) {
+export function VisionPage({ prefix, locale = "fr" }: { prefix: string; locale?: Locale }) {
+  const t = getMessages(locale);
   const principles = [
-    ["01","Unité nationale","Faire de la diversité congolaise une force politique, culturelle et économique."],
-    ["02","Gouvernance compétente","Accorder les responsabilités aux compétences, avec exigence, transparence et reddition des comptes."],
-    ["03","Justice sociale","Garantir des opportunités plus équitables pour les citoyens, les territoires et les générations."],
-    ["04","Travail productif","Créer de la richesse par l’innovation, l’agriculture, l’industrie, les services et l’entrepreneuriat."],
-    ["05","Mérite","Reconnaître les efforts, valoriser les capacités et ouvrir les parcours selon les talents."],
-    ["06","Démocratie","Préserver le débat, la liberté d’expression, l’alternance et la participation des citoyens."],
+    ["01",t("party.unity"),t("party.unityCopy")],
+    ["02",t("party.competentGovernance"),t("party.competentGovernanceCopy")],
+    ["03",t("party.socialJustice"),t("party.socialJusticeCopy")],
+    ["04",t("party.productiveWork"),t("party.productiveWorkCopy")],
+    ["05",t("party.merit"),t("party.meritCopy")],
+    ["06",t("party.democracy"),t("party.democracyCopy")],
   ];
   return (
     <main className="vision-experience">
@@ -281,12 +288,13 @@ export function VisionPage({ prefix }: { prefix: string }) {
   );
 }
 
-export function DirectionPage() {
+export function DirectionPage({ locale = "fr" }: { locale?: Locale }) {
+  const t = getMessages(locale);
   const organs = [
-    ["01","Présidence nationale","Assure la représentation, l’impulsion politique et la conduite générale des orientations."],
-    ["02","Bureau politique","Réunit les responsables chargés de la stratégie, de l’orientation et de la coordination politique."],
-    ["03","Secrétariat général","Organise la mise en œuvre des décisions et assure le fonctionnement quotidien du parti."],
-    ["04","Conseil national","Accompagne les grandes orientations et relie les instances nationales aux structures territoriales."],
+    ["01",t("party.presidence"),t("party.presidenceOrganCopy")],
+    ["02",t("party.politicalBureau"),t("party.politicalBureauCopy")],
+    ["03",t("party.secretariat"),t("party.secretariatCopy")],
+    ["04",t("party.nationalCouncil"),t("party.nationalCouncilCopy")],
   ];
   return (
     <main className="leadership-experience">

@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { news } from "@/data/news";
+import { getLocalizedNews } from "@/data/news";
 import { provinces } from "@/data/provinces";
+import { getMessages } from "@/i18n/messages";
+import type { Locale } from "@/i18n/config";
 
 function resolvePostUrl(value: string | undefined, variableName: string) {
   const postUrl = value?.trim();
@@ -30,12 +32,13 @@ const membershipPostUrl = resolvePostUrl(
   "NEXT_PUBLIC_MEMBERSHIP_FORM_POST_URL",
 );
 
-export function MembershipPage({ prefix }: { prefix: string }) {
+export function MembershipPage({ prefix, locale = "fr" }: { prefix: string; locale?: Locale }) {
+  const t = getMessages(locale);
   return (
     <section className="container form-page membership-form-page">
       <div className="form-page-aside">
         <span className="form-page-kicker">Engagement · Adhésion</span>
-        <h2>Votre énergie peut changer la suite.</h2>
+        <h2>{t("forms.membershipTitle")}</h2>
         <p>Faire entendre ses idées, mettre ses compétences au service de la nation et participer à une dynamique d&apos;engagement collectif.</p>
         <div className="form-page-values">
           <div><b>01</b><span>Faire entendre sa voix</span></div>
@@ -51,7 +54,7 @@ export function MembershipPage({ prefix }: { prefix: string }) {
       >
         <div className="form-page-heading">
           <span>Adhésion · Demande en ligne</span>
-          <h3 id="membership-form-title">Parlons de votre engagement.</h3>
+          <h3 id="membership-form-title">{t("forms.membershipHeading")}</h3>
         </div>
         <fieldset className="form-page-fields" disabled={!membershipPostUrl} aria-label="Informations d’adhésion">
           <input type="hidden" name="formType" value="membership"/>
@@ -112,12 +115,13 @@ export function MembershipPage({ prefix }: { prefix: string }) {
   );
 }
 
-export function ContactPage({ prefix }: { prefix: string }) {
+export function ContactPage({ prefix, locale = "fr" }: { prefix: string; locale?: Locale }) {
+  const t = getMessages(locale);
   return (
     <section className="container form-page contact-form-page">
       <div className="form-page-aside">
         <span className="form-page-kicker">Échange · Information</span>
-        <h2>Chaque dialogue compte.</h2>
+        <h2>{t("forms.contactTitle")}</h2>
         <p>Une question, une proposition ou une demande d&apos;information ? Le Secrétariat général est le point de contact institutionnel.</p>
         <div className="form-page-contact-note"><span>Contact institutionnel</span><strong>Secrétariat général</strong><small>Union pour la Nation Congolaise</small></div>
       </div>
@@ -129,7 +133,7 @@ export function ContactPage({ prefix }: { prefix: string }) {
       >
         <div className="form-page-heading">
           <span>Contact · Demande d’information</span>
-          <h3 id="contact-form-title">Comment pouvons-nous vous aider ?</h3>
+          <h3 id="contact-form-title">{t("forms.contactHeading")}</h3>
         </div>
         <fieldset className="form-page-fields" disabled={!contactPostUrl} aria-label="Informations de contact">
           <input type="hidden" name="formType" value="contact"/>
@@ -201,7 +205,9 @@ function normalizeSearchText(value: string) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
-export function SearchPage({ prefix, query = "" }: { prefix: string; query?: string }) {
+export function SearchPage({ prefix, query = "", locale = "fr" }: { prefix: string; query?: string; locale?: Locale }) {
+  const t = getMessages(locale);
+  const news = getLocalizedNews(locale);
   const normalizedQuery = normalizeSearchText(query.trim());
   const pageResults = normalizedQuery
     ? searchablePages.filter((item) =>
@@ -218,8 +224,8 @@ export function SearchPage({ prefix, query = "" }: { prefix: string; query?: str
 
   return (
     <main className="container search-page">
-      <div className="search-page-intro"><span>Explorer le site</span><h2>Que souhaitez-vous trouver ?</h2><p>Recherchez des repères historiques, des pages institutionnelles et des informations sur les engagements de l&apos;UNC.</p></div>
-      <form action={`${prefix}/recherche`} method="get" role="search"><input aria-label="Rechercher sur le site" name="q" placeholder="Saisir un mot-clé" defaultValue={query}/><button className="button button-primary">Rechercher <ArrowRight size={18}/></button></form>
+      <div className="search-page-intro"><span>{t("search.explore")}</span><h2>{t("search.title")}</h2><p>{t("search.copy")}</p></div>
+      <form action={`${prefix}/recherche`} method="get" role="search"><input aria-label={t("search.aria")} name="q" placeholder={t("search.placeholder")} defaultValue={query}/><button className="button button-primary">{t("common.search")} <ArrowRight size={18}/></button></form>
       {normalizedQuery ? (
         <section className="search-results" aria-live="polite">
           <h3>{pageResults.length + newsResults.length} résultat{pageResults.length + newsResults.length > 1 ? "s" : ""} pour « {query.trim()} »</h3>

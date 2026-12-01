@@ -1,23 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { getMessages } from "@/i18n/messages";
+import type { Locale } from "@/i18n/config";
 
 type ActionPageProps = {
   kind: "youth" | "women";
   prefix: string;
+  locale?: Locale;
 };
 
-export function ActionPage({ kind, prefix }: ActionPageProps) {
+export function ActionPage({ kind, prefix, locale = "fr" }: ActionPageProps) {
+  const t = getMessages(locale);
   const isYouth = kind === "youth";
   const title = isYouth
-    ? "La jeunesse, moteur de transformation et de prospérité nationale."
-    : "Les femmes, bâtisseuses de la patrie.";
+    ? t("action.youthTitle")
+    : t("action.womenTitle");
   const image = isYouth
     ? "/images/youth/young-entrepreneurs.jpg"
     : "/images/women/women-entrepreneurs.jpg";
   const intro = isYouth
-    ? "Les jeunes sont des producteurs d’idées, d’emplois et de solutions. L’ambition nationale consiste à rendre visibles leurs talents, à développer leurs compétences et à faciliter l’accès à l’économie réelle."
-    : "Investir dans les femmes, c’est renforcer les ménages, les entreprises, les coopératives et les communautés. L’engagement porte sur l’accès aux compétences, au financement, aux marchés et aux responsabilités.";
+    ? t("action.youthIntro")
+    : t("action.womenIntro");
   const chapters = isYouth
     ? [
         ["01","Entreprendre","Transformer une idée en projet viable, accessible au marché et capable de créer de l’emploi.","/images/youth/young-entrepreneurs.jpg"],
@@ -81,7 +85,8 @@ export function ActionPage({ kind, prefix }: ActionPageProps) {
   );
 }
 
-export function DevelopmentPage({ prefix }: { prefix: string }) {
+export function DevelopmentPage({ prefix, locale = "fr" }: { prefix: string; locale?: Locale }) {
+  const t = getMessages(locale);
   const priorities = [
     ["01","Agriculture","Renforcer la production, les coopératives, la transformation et l’accès aux marchés.","Produire"],
     ["02","Industrie locale","Transformer davantage de ressources sur place et élargir les possibilités d’emploi.","Transformer"],

@@ -1,17 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { news, newsCategories } from "@/data/news";
+import { getLocalizedNews, newsCategories } from "@/data/news";
+import type { Locale } from "@/i18n/config";
+import { getMessages } from "@/i18n/messages";
 
 export function NewsPage({
   prefix,
   articleIndex,
   categorySlug,
+  locale = "fr",
 }: {
   prefix: string;
   articleIndex?: number;
   categorySlug?: string;
+  locale?: Locale;
 }) {
+  const news = getLocalizedNews(locale);
   const article = articleIndex === undefined
     ? undefined
     : news.find((item) => item.id === articleIndex);
@@ -200,8 +205,9 @@ export function NewsPage({
   );
 }
 
-export function MediaPage() {
-  const categories = ["Photographies","Rencontres","Jeunesse","Femmes","Territoires","Innovation"];
+export function MediaPage({ locale = "fr" }: { locale?: Locale }) {
+  const t = getMessages(locale);
+  const categories = [t("media.photos"),t("media.meetings"),t("media.youth"),t("media.women"),t("media.territories"),t("media.innovation")];
   const media = [
     ["/images/activities/congress.jpg","Rencontres nationales"],
     ["/images/activities/conference.jpg","Échanges institutionnels"],
@@ -227,11 +233,12 @@ export function MediaPage() {
   );
 }
 
-export function CommuniquesPage() {
+export function CommuniquesPage({ locale = "fr" }: { locale?: Locale }) {
+  const t = getMessages(locale);
   const formats = [
-    ["01","Communiqués de presse","Informations publiques attribuées à leur instance émettrice, avec date de publication et contexte."],
-    ["02","Déclarations institutionnelles","Positions et annonces publiées par les organes habilités du parti."],
-    ["03","Notes d’information","Repères factuels destinés à éclairer une décision ou une actualité institutionnelle."],
+    ["01",t("communiques.press"),t("communiques.pressCopy")],
+    ["02",t("communiques.institutional"),t("communiques.institutionalCopy")],
+    ["03",t("communiques.notes"),t("communiques.notesCopy")],
   ];
   return (
     <main className="container communiques-page">
@@ -248,11 +255,12 @@ export function CommuniquesPage() {
   );
 }
 
-export function SpeechesPage() {
+export function SpeechesPage({ locale = "fr" }: { locale?: Locale }) {
+  const t = getMessages(locale);
   const formats = [
-    ["01","Allocutions","Interventions prononcées dans un cadre politique ou institutionnel identifié."],
-    ["02","Déclarations","Prises de parole rendues publiques par les responsables et organes du parti."],
-    ["03","Interventions publiques","Discours et échanges replacés dans leur contexte, avec date et référence."],
+    ["01",t("speeches.addresses"),t("speeches.addressesCopy")],
+    ["02",t("speeches.declarations"),t("speeches.declarationsCopy")],
+    ["03",t("speeches.public"),t("speeches.publicCopy")],
   ];
   return (
     <main className="container speeches-page">

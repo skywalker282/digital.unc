@@ -254,3 +254,54 @@ export const news: NewsArticle[] = [
     tags: ["Unité", "Dialogue", "Solidarité"],
   },
 ];
+
+import type { Locale } from "@/i18n/config";
+
+const newsTranslations: Partial<Record<Locale, Record<number, Partial<NewsArticle>>>> = {
+  en: {
+    1: { title: "Public dialogue: bringing institutions closer to everyday expectations", summary: "Clear public action begins with listening, clearly established responsibilities and ongoing dialogue with citizens.", category: "Public life" },
+    2: { title: "Entrepreneuring locally: mobilizing talent and resources", summary: "Local initiatives create more value when skills, financing and markets come together.", category: "Economy" },
+    3: { title: "Public policy shaped close to the territories", summary: "Provincial realities require adapted responses developed with communities and aligned with national priorities.", category: "Territories" },
+    4: { title: "Skills and initiative: opening paths for young people", summary: "Access to training, experience and networks can help young people turn ideas into lasting projects.", category: "Youth" },
+    5: { title: "Women’s initiatives: a force for the local economy", summary: "Better connecting women entrepreneurs to skills, financing and markets strengthens communities and economic activity.", category: "Women" },
+    6: { title: "Making Congolese diversity a common strength", summary: "Dialogue between communities and mutual respect are essential foundations for building a shared future.", category: "National cohesion" },
+  },
+  ln: {
+    1: { title: "Masolo ya bato: kokutana na bandako ya Leta", summary: "Misala ya Leta ekomaka polele ntango bato bayokani mpe bakomi na boyokani ya mokolo na mokolo.", category: "Bomoi ya Leta" },
+    2: { title: "Kosala misala ya mabele: kosangisa mayele mpe bima", summary: "Misala ya bituka ekoki kobimisa motuya mingi ntango mayele, mbongo mpe zando ekuti.", category: "Ekonomie" },
+    3: { title: "Mibeko ya Leta oyo etongami pene ya bituka", summary: "Bomoi ya bituka esengaka biyano ndenge ndenge oyo bituka mpe mabaku ya Leta ebongisa.", category: "Bituka" },
+    4: { title: "Mayele mpe bokeli: kofungola nzela mpo na bilenge", summary: "Boyambi ya mateya, bozwi mpe botambi ekoki kosalisa bilenge kobongola makanisi na misala ya solo.", category: "Bilenge" },
+    5: { title: "Misala ya basi: nguya mpo na ekonomi ya mboka", summary: "Kosangisa basi ya misala na mayele, mbongo mpe zando ezali kokolesa lisanga mpe ekonomi.", category: "Basi" },
+    6: { title: "Kosala ekokani ya Kongo nguya ya moke", summary: "Masolo kati na bato mpe boyokani ezali litomba mpo na kosala lobi ya esika moko.", category: "Boyokani ya ekolo" },
+  },
+  sw: {
+    1: { title: "Mazungumzo ya umma: kuleta taasisi karibu na mahitaji", summary: "Utendaji wa umma huanza kwa kusikiliza, uwajibikaji ulio wazi na mazungumzo ya mara kwa mara.", category: "Maisha ya umma" },
+    2: { title: "Kujenga biashara hapa: kuunganisha talanta na rasilimali", summary: "Miradi ya ndani huunda thamani zaidi ujuzi, ufadhili na masoko vinapoungana.", category: "Uchumi" },
+    3: { title: "Sera za umma zinazoundwa karibu na maeneo", summary: "Hali za majimbo zinahitaji majibu yanayotokana na jamii na yanayolingana na malengo ya taifa.", category: "Maeneo" },
+    4: { title: "Ujuzi na ubunifu: kufungua njia kwa vijana", summary: "Upatikanaji wa mafunzo, uzoefu na mitandao huwasaidia vijana kubadilisha mawazo kuwa miradi endelevu.", category: "Vijana" },
+    5: { title: "Miradi ya wanawake, nguvu ya uchumi wa eneo", summary: "Kuunganisha wanawake wajasiriamali na ujuzi, ufadhili na masoko huimarisha jamii na uchumi.", category: "Wanawake" },
+    6: { title: "Kutengeneza utofauti wa Kongo kuwa nguvu ya pamoja", summary: "Mazungumzo kati ya jamii na heshima ya kuheshimiana ni msingi wa kujenga siku za usoni.", category: "Umoja wa kitaifa" },
+  },
+  kg: {
+    1: { title: "Masolo ya bantu: kubaka bikonzoni pene ya luzingu", summary: "Bisalu ya nsi kezala polele kana bantu ke wa, bayandi kele na kisalu na luyindulu ya bilumbu.", category: "Moyo ya nsi" },
+    2: { title: "Kusala na kieto: kukanga mayele mpi bima", summary: "Bisalu ya mbanza ketudisa ntalu kana mayele, mbongo mpi zandu kesangana.", category: "Ekonomie" },
+    3: { title: "Minsiku ya nsi yenda pene ya bitini", summary: "Bantalu ya maprovins kesengaka biyano ya kele na bantu mpi bantalu ya nsi.", category: "Bikonzi" },
+    4: { title: "Mayele mpi kisalu: kubula nzila sambu na bana-bana", summary: "Mateya, luzingu mpi bayikila ke sadisa bana-bana kubalula bantina na bisalu ya lutundu.", category: "Bana-bana" },
+    5: { title: "Bisalu ya bankento: ngolo ya ekonomi ya mbanza", summary: "Kukanga bankento ya kisalu na mayele, mbongo mpi zandu ke lekisa luzingu mpi ekonomi.", category: "Bankento" },
+    6: { title: "Kubalula luzola ya Kongo na ngolo ya kimosi", summary: "Masolo ya bikunda mpi kizitu kele litini ya kutunga luyindu ya kimosi.", category: "Kimosi ya nsi" },
+  },
+  lu: {
+    1: { title: "Tudisulu: kumanya bulombodi ne butekete", summary: "Midimu ya ditunga idi ilongolola patupu pa kumvua ne kuela malomba.", category: "Bikuabishilu" },
+    2: { title: "Kudimuka muaba: kusangisha mayele ne bintu", summary: "Midimu ya muaba idi ifundisha bintu bikole pa mayele, biuma ne bisalu bilunda.", category: "Ekonomi" },
+    3: { title: "Malombola adi apa pene ne bipango", summary: "Bikadilu bia bitupa bidi bisomba ne dikumbaja dia bantu ne malombola a ditunga.", category: "Bipango" },
+    4: { title: "Mayele ne dikeba: kuumbula njila bua bansongalume", summary: "Mulongeshi, matekenene ne malunda adi alonda bansongalume ku midimu ya bushuwa.", category: "Bansongalume" },
+    5: { title: "Midimu ya bakaji: bukole bua ekonomi ya muaba", summary: "Kulunda bakaji ne mayele, biuma ne bisalu bidi bikolesha bikondo ne ekonomi.", category: "Bakaji" },
+    6: { title: "Kukudimuna dipadika dia Kongo ku bukole bua bonso", summary: "Masungula pankatshi pa bikondo ne bunzemba bidi bikolesha matuku atshia.", category: "Bunzemba bua ditunga" },
+  },
+};
+
+export function getLocalizedNews(locale: Locale): NewsArticle[] {
+  const translations = newsTranslations[locale];
+  if (!translations) return news;
+  return news.map((item) => ({ ...item, ...translations[item.id] }));
+}

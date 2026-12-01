@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { isLocale } from "@/i18n/config";
-import { pageDescriptions, pageTitles } from "@/data/navigation";
-import { news } from "@/data/news";
+import { isLocale, type Locale } from "@/i18n/config";
+import { getPageDescription, getPageTitle } from "@/data/navigation";
+import { getLocalizedNews, news } from "@/data/news";
 import { siteDescription, siteName, siteUrl } from "@/lib/site";
 import { PageHero } from "@/components/PageHero";
 import { StructuresPage } from "@/components/pages/StructuresPage";
@@ -45,12 +45,12 @@ export async function generateMetadata({
   const { locale, slug = [] } = await params;
   const validRoute = isLocale(locale) && (slug.length === 0 || isSupportedRoute(slug));
   const articleMatch = slug[0] === "actualites" ? slug[1]?.match(/^article-(\d+)$/) : null;
-  const article = articleMatch ? news[Number(articleMatch[1]) - 1] : undefined;
+  const article = articleMatch ? getLocalizedNews(locale as Locale)[Number(articleMatch[1]) - 1] : undefined;
   const route = slug.join("/");
   const title = slug.length === 0
     ? undefined
-    : article?.title ?? pageTitles[slug.at(-1) ?? ""];
-  const description = article?.summary ?? pageDescriptions[route] ?? siteDescription;
+    : article?.title ?? getPageTitle(slug.at(-1) ?? "", locale as Locale);
+  const description = article?.summary ?? getPageDescription(route, locale as Locale) ?? siteDescription;
   const canonicalPath = `/fr${slug.length ? `/${slug.join("/")}` : ""}`;
   const canonicalUrl = siteUrl ? new URL(canonicalPath, siteUrl).toString() : undefined;
   const socialImage = siteUrl
@@ -107,7 +107,7 @@ export default async function LocalizedPage({
   const prefix = `/${locale}`;
 
   if (slug.length === 0) {
-    return <HomePage prefix={prefix}/>;
+    return <HomePage prefix={prefix} locale={locale as Locale}/>;
   }
 
   if (!isSupportedRoute(slug)) {
@@ -125,21 +125,21 @@ export default async function LocalizedPage({
     : categoryParam;
 
   if (slug[0] === "structures") {
-    return <StructuresPage/>;
+    return <StructuresPage locale={locale as Locale}/>;
   }
 
   if (slug[0] === "le-parti" && slug.length === 1) {
-    return <PartyOverviewPage prefix={prefix}/>;
+    return <PartyOverviewPage prefix={prefix} locale={locale as Locale}/>;
   }
 
   if (slug[0] === "nos-actions" && slug[1] === "developpement") {
-    return <DevelopmentPage prefix={prefix}/>;
+    return <DevelopmentPage prefix={prefix} locale={locale as Locale}/>;
   }
 
   return (
     <>
-      {!usesCustomHero(slug) && <PageHero slug={slug} prefix={prefix}/>}
-      <ContentPage slug={slug} prefix={prefix} query={query} categorySlug={categorySlug}/>
+      {!usesCustomHero(slug) && <PageHero slug={slug} prefix={prefix} locale={locale as Locale}/>}
+      <ContentPage slug={slug} prefix={prefix} query={query} categorySlug={categorySlug} locale={locale as Locale}/>
     </>
   );
 }
@@ -184,40 +184,42 @@ function ContentPage({
   prefix,
   query,
   categorySlug,
+  locale,
 }: {
   slug: string[];
   prefix: string;
   query: string;
   categorySlug?: string;
+  locale: Locale;
 }) {
   if (slug[0] === "le-parti") {
     const section = slug[1];
-    if (section === "histoire") return <HistoryPage prefix={prefix}/>;
-    if (section === "vision") return <VisionPage prefix={prefix}/>;
-    if (section === "direction") return <DirectionPage/>;
-    if (section === "organisation") return <OrganizationPage/>;
+    if (section === "histoire") return <HistoryPage prefix={prefix} locale={locale}/>;
+    if (section === "vision") return <VisionPage prefix={prefix} locale={locale}/>;
+    if (section === "direction") return <DirectionPage locale={locale}/>;
+    if (section === "organisation") return <OrganizationPage locale={locale}/>;
   }
 
   if (slug[0] === "nos-actions") {
-    if (slug[1] === "jeunesse") return <ActionPage kind="youth" prefix={prefix}/>;
-    if (slug[1] === "femmes") return <ActionPage kind="women" prefix={prefix}/>;
+    if (slug[1] === "jeunesse") return <ActionPage kind="youth" prefix={prefix} locale={locale}/>;
+    if (slug[1] === "femmes") return <ActionPage kind="women" prefix={prefix} locale={locale}/>;
   }
 
   if (slug[0] === "actualites") {
-    if (slug[1] === "communiques") return <CommuniquesPage/>;
-    if (slug[1] === "discours") return <SpeechesPage/>;
+    if (slug[1] === "communiques") return <CommuniquesPage locale={locale}/>;
+    if (slug[1] === "discours") return <SpeechesPage locale={locale}/>;
     if (slug.length === 2 && /^article-\d+$/.test(slug[1])) {
-      return <NewsPage prefix={prefix} articleIndex={Number(slug[1].slice(8))}/>;
+      return <NewsPage prefix={prefix} articleIndex={Number(slug[1].slice(8))} locale={locale}/>;
     }
-    return <NewsPage prefix={prefix} categorySlug={categorySlug}/>;
+    return <NewsPage prefix={prefix} categorySlug={categorySlug} locale={locale}/>;
   }
 
-  if (slug[0] === "medias") return <MediaPage/>;
-  if (slug[0] === "agenda") return <AgendaPage/>;
-  if (slug[0] === "ressources") return <ResourcesPage/>;
-  if (slug[0] === "rejoindre") return <MembershipPage prefix={prefix}/>;
-  if (slug[0] === "contact") return <ContactPage prefix={prefix}/>;
-  if (slug[0] === "recherche") return <SearchPage prefix={prefix} query={query}/>;
+  if (slug[0] === "medias") return <MediaPage locale={locale}/>;
+  if (slug[0] === "agenda") return <AgendaPage locale={locale}/>;
+  if (slug[0] === "ressources") return <ResourcesPage locale={locale}/>;
+  if (slug[0] === "rejoindre") return <MembershipPage prefix={prefix} locale={locale}/>;
+  if (slug[0] === "contact") return <ContactPage prefix={prefix} locale={locale}/>;
+  if (slug[0] === "recherche") return <SearchPage prefix={prefix} query={query} locale={locale}/>;
 
-  return <GenericInstitutionalPage slug={slug} prefix={prefix}/>;
+  return <GenericInstitutionalPage slug={slug} prefix={prefix} locale={locale}/>;
 }

@@ -1,11 +1,14 @@
 import Link from "next/link";
-import { pageDescriptions, pageTitles } from "@/data/navigation";
+import { getPageDescription, getPageTitle } from "@/data/navigation";
+import { getMessages } from "@/i18n/messages";
+import type { Locale } from "@/i18n/config";
 
-export function PageHero({ slug, prefix }: { slug: string[]; prefix: string }) {
-  const title = pageTitles[slug.at(-1) ?? ""] ?? "Page institutionnelle";
+export function PageHero({ slug, prefix, locale = "fr" }: { slug: string[]; prefix: string; locale?: Locale }) {
+  const t = getMessages(locale);
+  const title = getPageTitle(slug.at(-1) ?? "", locale) || t("hero.defaultTitle");
   const description =
-    pageDescriptions[slug.join("/")] ??
-    "Unis par le travail. Déterminés par l’avenir.";
+    getPageDescription(slug.join("/"), locale) ||
+    t("hero.defaultDescription");
 
   return (
     <section className="page-hero" data-section={slug[0]}>
@@ -16,16 +19,16 @@ export function PageHero({ slug, prefix }: { slug: string[]; prefix: string }) {
         <div className="page-hero-slash"/>
       </div>
       <div className="container page-hero-content">
-        <nav className="breadcrumbs" aria-label="Fil d’Ariane">
-          <Link href={prefix}>Accueil</Link>
+        <nav className="breadcrumbs" aria-label={t("hero.breadcrumb")}>
+          <Link href={prefix}>{t("common.home")}</Link>
           {slug.map((part, index) => (
             <span key={`${part}-${index}`} aria-current={index === slug.length - 1 ? "page" : undefined}>
               <i aria-hidden="true">/</i>
-              {pageTitles[part] ?? part}
+              {getPageTitle(part, locale) || part}
             </span>
           ))}
         </nav>
-        <p className="page-hero-kicker"><span/> Fiers de notre nation · déterminés par le progrès</p>
+        <p className="page-hero-kicker"><span/> {t("hero.kicker")}</p>
         <h1>{title}</h1>
         <p className="page-hero-description">{description}</p>
         <div className="page-hero-signature">

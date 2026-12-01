@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { siteUrl } from "@/lib/site";
+import { getMessages } from "@/i18n/messages";
+import type { Locale } from "@/i18n/config";
 
 type InstitutionalCopy = {
   heading: string;
@@ -49,11 +51,12 @@ const defaultInstitutionalCopy: InstitutionalCopy = {
   ],
 };
 
-export function AgendaPage() {
+export function AgendaPage({ locale = "fr" }: { locale?: Locale }) {
+  const t = getMessages(locale);
   const formats = [
-    ["01","Rencontres nationales","Des temps d’échange consacrés aux grandes priorités et orientations du mouvement."],
-    ["02","Dialogues territoriaux","Des échanges de proximité autour des réalités, des besoins et des initiatives locales."],
-    ["03","Rendez-vous institutionnels","Les activités et prises de parole publiques annoncées par les instances nationales."],
+    ["01",t("agenda.national"),t("agenda.nationalCopy")],
+    ["02",t("agenda.territorial"),t("agenda.territorialCopy")],
+    ["03",t("agenda.institutional"),t("agenda.institutionalCopy")],
   ];
   return (
     <section className="container agenda-page">
@@ -74,13 +77,14 @@ export function AgendaPage() {
   );
 }
 
-export function ResourcesPage() {
+export function ResourcesPage({ locale = "fr" }: { locale?: Locale }) {
+  const t = getMessages(locale);
   const documents = [
-    ["Textes statutaires","Statuts, règlements et textes de référence."],
-    ["Projet de société","Orientations et propositions pour l'avenir national."],
-    ["Déclarations publiques","Communiqués et prises de position institutionnelles."],
-    ["Résolutions politiques","Décisions et orientations adoptées par les instances."],
-    ["Rapports d’activité","Bilans et documents de redevabilité publique."],
+    [t("resources.statutory"),t("resources.statutoryCopy")],
+    [t("resources.project"),t("resources.projectCopy")],
+    [t("resources.declarations"),t("resources.declarationsCopy")],
+    [t("resources.resolutions"),t("resources.resolutionsCopy")],
+    [t("resources.reports"),t("resources.reportsCopy")],
   ];
   return (
     <section className="container resources-page">
@@ -99,7 +103,7 @@ export function ResourcesPage() {
   );
 }
 
-export function GenericInstitutionalPage({ slug, prefix }: { slug: string[]; prefix: string }) {
+export function GenericInstitutionalPage({ slug, prefix, locale = "fr" }: { slug: string[]; prefix: string; locale?: Locale }) {
   const title = slug.at(-1) ?? "";
   const content = institutionalCopyBySlug[title] ?? defaultInstitutionalCopy;
 

@@ -48,3 +48,25 @@ export const historyEvents = [
     source: "Assemblée nationale de la RDC",
   },
 ];
+
+import type { Locale } from "@/i18n/config";
+
+const historyTranslations: Partial<Record<Locale, Record<string, { category?: string; title?: string; text?: string }>>> = {
+  en: {
+    "2010": { category: "Foundation", title: "Official recognition of UNC", text: "The Union for the Congolese Nation was recognized by ministerial order No. 111 of June 19, 2010." },
+    "2011": { category: "Elections", title: "Vital Kamerhe enters the presidential election", text: "The candidate received 1,403,372 votes, 7.74%, ranking third nationally." },
+    "2018": { category: "Political alliance", title: "Participation in the Cap for Change coalition", text: "UNC supported Félix Tshisekedi's candidacy within the CACH coalition." },
+    "2019": { category: "Institutional responsibility", title: "Participation in national responsibilities", text: "Vital Kamerhe became Chief of Staff to the President of the Republic." },
+    "2023": { category: "Political alliance", title: "UNC confirms its presidential support", text: "The party supported Félix Tshisekedi’s candidacy in the presidential election." },
+    "2024": { category: "Institutional responsibility", title: "Vital Kamerhe elected President of the National Assembly", text: "Vital Kamerhe was elected President of the National Assembly, the lower house of Parliament." },
+  },
+  ln: {
+    "2010": { category: "Fondation", title: "Boyambi ya UNC", text: "Union pour la Nation Congolaise eandami na arrêté ministériel n°111 ya 19 juin 2010." },
+  },
+};
+
+export function getLocalizedHistory(locale: Locale) {
+  const translations = historyTranslations[locale];
+  if (!translations) return historyEvents;
+  return historyEvents.map((event) => ({ ...event, ...translations[event.year] }));
+}

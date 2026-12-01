@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import { ArrowDownRight, ArrowRight, MapPin, Search } from "lucide-react";
 import { provinces } from "@/data/provinces";
+import { getMessages } from "@/i18n/messages";
+import type { Locale } from "@/i18n/config";
 
 const structureLevels = [
   ["01", "National", "Coordination générale et orientations nationales"],
@@ -14,7 +16,8 @@ const structureLevels = [
   ["06", "Diaspora", "Communautés congolaises à l’étranger"],
 ];
 
-export function StructuresPage() {
+export function StructuresPage({ locale = "fr" }: { locale?: Locale }) {
+  const t = getMessages(locale);
   const [query, setQuery] = useState("");
   const [selectedProvince, setSelectedProvince] = useState("Kinshasa");
 
@@ -28,21 +31,21 @@ export function StructuresPage() {
       <section className="structures-hero">
         <div className="structures-hero-grid"/>
         <div className="container structures-hero-content">
-          <div className="structures-eyebrow"><span/> Organisation territoriale</div>
+          <div className="structures-eyebrow"><span/> {t("structures.territorial")}</div>
           <div className="structures-hero-title">
             <div>
-              <p>Un mouvement national.<br/>Des réalités locales.</p>
+              <p>{t("structures.national")}<br/>{t("structures.local")}</p>
               <h1>Présents sur<br/><em>tout le territoire.</em></h1>
             </div>
             <div className="structures-stat">
               <b>26</b>
-              <span>provinces<br/>en RDC</span>
+              <span>{t("structures.provinces")}</span>
               <ArrowDownRight aria-hidden="true"/>
             </div>
           </div>
           <div className="structures-hero-bottom">
-            <span>Du siège national aux communautés de la diaspora</span>
-            <a href="#annuaire">Explorer les provinces <ArrowRight size={16}/></a>
+            <span>{t("structures.diaspora")}</span>
+            <a href="#annuaire">{t("structures.explore")} <ArrowRight size={16}/></a>
           </div>
         </div>
       </section>
@@ -55,7 +58,7 @@ export function StructuresPage() {
             <p>Découvrez le découpage provincial de la République démocratique du Congo et explorez les structures territoriales de l’UNC.</p>
             <div className="structures-selected">
               <MapPin size={16}/>
-              <div><small>Province sélectionnée</small><strong>{selectedProvince}</strong></div>
+              <div><small>{t("structures.selectProvince")}</small><strong>{selectedProvince}</strong></div>
             </div>
           </div>
           <figure className="structures-map-figure">
@@ -82,8 +85,8 @@ export function StructuresPage() {
         <div className="container">
           <div className="structures-directory-head">
             <div>
-              <span className="structures-index">02 / Annuaire territorial</span>
-              <h2>Choisir une province.</h2>
+              <span className="structures-index">02 / {t("structures.directory")}</span>
+              <h2>{t("structures.chooseProvince")}.</h2>
             </div>
             <label className="province-search">
               <Search size={17}/>
@@ -91,8 +94,8 @@ export function StructuresPage() {
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Rechercher une province"
-                aria-label="Rechercher une province"
+                placeholder={t("structures.searchProvince")}
+                aria-label={t("structures.searchProvince")}
               />
             </label>
           </div>
@@ -111,14 +114,14 @@ export function StructuresPage() {
                   <ArrowRight size={15}/>
                 </button>
               ))}
-              {filteredProvinces.length === 0 && <p className="province-empty">Aucune province ne correspond à cette recherche.</p>}
+              {filteredProvinces.length === 0 && <p className="province-empty">{t("structures.noProvince")}</p>}
             </div>
             <aside className="province-note">
-              <span>Répertoire provincial</span>
+              <span>{t("structures.provincialDirectory")}</span>
               <h3>{selectedProvince}</h3>
-              <p>Les responsables, coordonnées et activités locales apparaîtront ici lorsqu’ils auront été confirmés par les instances compétentes.</p>
+              <p>{t("structures.noDetails")}</p>
               <div className="province-note-rule"/>
-              <small>Information territoriale</small>
+              <small>{t("structures.territorialInfo")}</small>
             </aside>
           </div>
         </div>

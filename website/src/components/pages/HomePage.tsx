@@ -1,36 +1,39 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { historyEvents } from "@/data/history";
-import { news } from "@/data/news";
+import { getLocalizedHistory } from "@/data/history";
+import { getLocalizedNews } from "@/data/news";
+import { getMessages } from "@/i18n/messages";
+import type { Locale } from "@/i18n/config";
 
-export function HomePage({ prefix }: { prefix: string }) {
+export function HomePage({ prefix, locale = "fr" }: { prefix: string; locale?: Locale }) {
   return (
     <main>
-      <Hero prefix={prefix} />
-      <HomeManifesto prefix={prefix} />
-      <HomeLeadership prefix={prefix} />
-      <HomeHistory prefix={prefix} />
-      <HomeActions prefix={prefix} />
-      <HomeNews prefix={prefix} />
-      <HomeInvitation prefix={prefix} />
+      <Hero prefix={prefix} locale={locale} />
+      <HomeManifesto prefix={prefix} locale={locale} />
+      <HomeLeadership prefix={prefix} locale={locale} />
+      <HomeHistory prefix={prefix} locale={locale} />
+      <HomeActions prefix={prefix} locale={locale} />
+      <HomeNews prefix={prefix} locale={locale} />
+      <HomeInvitation prefix={prefix} locale={locale} />
     </main>
   );
 }
 
-function Hero({ prefix }: { prefix: string }) {
+function Hero({ prefix, locale }: { prefix: string; locale: Locale }) {
+  const t = getMessages(locale);
   return (
     <section className="hero">
       <Image src="/images/hero/home-hero.jpg" alt="Vue du fleuve Congo depuis Kinshasa" fill priority sizes="100vw" className="hero-image" />
       <div className="hero-shade" />
       <div className="hero-stripe" />
       <div className="container hero-content">
-        <div className="hero-kicker"><span /> Union pour la Nation Congolaise</div>
-        <h1>L&apos;union pour la paix<br />et le progrès de la patrie.</h1>
-        <p>Une vision nationale fondée sur la compétence, la solidarité, le travail productif et le bien-être des citoyens congolais.</p>
+        <div className="hero-kicker"><span /> {t("home.kicker")}</div>
+        <h1>{t("home.heroTitle")}</h1>
+        <p>{t("home.heroCopy")}</p>
         <div className="hero-actions">
-          <Link href={`${prefix}/le-parti/vision`} className="button button-primary">Découvrir notre vision <ArrowRight size={18} /></Link>
-          <Link href={`${prefix}/le-parti/histoire`} className="button button-white">Notre histoire</Link>
+          <Link href={`${prefix}/le-parti/vision`} className="button button-primary">{t("home.discoverVision")} <ArrowRight size={18} /></Link>
+          <Link href={`${prefix}/le-parti/histoire`} className="button button-white">{t("home.ourHistory")}</Link>
         </div>
       </div>
       <div className="hero-number">01 <span>/ 06</span></div>
@@ -38,21 +41,22 @@ function Hero({ prefix }: { prefix: string }) {
   );
 }
 
-function HomeManifesto({ prefix }: { prefix: string }) {
-  const principles = ["Compétence", "Solidarité", "Travail"];
+function HomeManifesto({ prefix, locale }: { prefix: string; locale: Locale }) {
+  const t = getMessages(locale);
+  const principles = [t("home.competence"), t("home.solidarity"), t("home.work")];
 
   return (
     <section className="home-manifesto">
       <div className="container">
-        <div className="home-section-label"><span>01</span> Notre cap</div>
+        <div className="home-section-label"><span>01</span> {t("home.direction")}</div>
         <div className="home-manifesto-layout">
-          <h2>Construire une nation souveraine <em>par le travail et l&apos;union.</em></h2>
+          <h2>{t("home.manifestoTitle")}</h2>
           <div className="home-manifesto-aside">
-            <p>L&apos;UNC porte une ambition de progrès, de justice sociale et de responsabilité collective au service de chaque citoyen congolais.</p>
-            <Link href={`${prefix}/le-parti`} className="home-text-link">Découvrir le parti <ArrowRight size={17} /></Link>
+            <p>{t("home.manifestoCopy")}</p>
+            <Link href={`${prefix}/le-parti`} className="home-text-link">{t("home.discoverParty")} <ArrowRight size={17} /></Link>
           </div>
         </div>
-        <div className="home-principles" aria-label="Principes de l’UNC">
+        <div className="home-principles" aria-label={t("home.principlesLabel")}>
           {principles.map((principle, index) => (
             <div key={principle}><span>0{index + 1}</span><strong>{principle}</strong></div>
           ))}
@@ -62,7 +66,8 @@ function HomeManifesto({ prefix }: { prefix: string }) {
   );
 }
 
-function HomeLeadership({ prefix }: { prefix: string }) {
+function HomeLeadership({ prefix, locale }: { prefix: string; locale: Locale }) {
+  const t = getMessages(locale);
   return (
     <section className="home-leadership">
       <div className="container home-leadership-layout">
@@ -74,21 +79,23 @@ function HomeLeadership({ prefix }: { prefix: string }) {
             fill
             sizes="(max-width: 760px) 100vw, 38vw"
           />
-          <figcaption>Présidence nationale</figcaption>
+          <figcaption>{t("footer.presidence")}</figcaption>
         </figure>
         <div className="home-leadership-copy">
-          <div className="home-section-label home-section-label-light"><span>02</span> Une ambition nationale</div>
+          <div className="home-section-label home-section-label-light"><span>02</span> {t("home.nationalAmbition")}</div>
           <p className="home-eyebrow">Vital Kamerhe · Président national de l&apos;UNC</p>
           <h2>Rendre possible le progrès <em>de chaque Congolais.</em></h2>
-          <p className="home-leadership-description">Réunir les compétences, protéger l&apos;unité nationale et transformer les idées en actions concrètes : une ambition qui s&apos;appuie sur les provinces, les structures et l&apos;engagement des citoyens.</p>
-          <Link href={`${prefix}/le-parti/direction`} className="home-text-link home-text-link-light">Rencontrer la direction <ArrowRight size={17} /></Link>
+          <p className="home-leadership-description">{t("home.leadershipCopy")}</p>
+          <Link href={`${prefix}/le-parti/direction`} className="home-text-link home-text-link-light">{t("home.meetLeadership")} <ArrowRight size={17} /></Link>
         </div>
       </div>
     </section>
   );
 }
 
-function HomeHistory({ prefix }: { prefix: string }) {
+function HomeHistory({ prefix, locale }: { prefix: string; locale: Locale }) {
+  const t = getMessages(locale);
+  const historyEvents = getLocalizedHistory(locale);
   const milestones = historyEvents.filter((event) => ["2010", "2018", "2024"].includes(event.year));
 
   return (
@@ -96,10 +103,10 @@ function HomeHistory({ prefix }: { prefix: string }) {
       <div className="container">
         <div className="home-history-heading">
           <div>
-            <div className="home-section-label"><span>03</span> Repères</div>
-            <h2>Une trajectoire inscrite dans la République.</h2>
+            <div className="home-section-label"><span>03</span> {t("home.landmarks")}</div>
+            <h2>{t("home.historyTitle")}</h2>
           </div>
-          <Link href={`${prefix}/le-parti/histoire`} className="home-text-link">Parcourir notre histoire <ArrowRight size={17} /></Link>
+          <Link href={`${prefix}/le-parti/histoire`} className="home-text-link">{t("home.historyLink")} <ArrowRight size={17} /></Link>
         </div>
         <div className="home-milestones">
           {milestones.map((event) => (
@@ -117,22 +124,23 @@ function HomeHistory({ prefix }: { prefix: string }) {
   );
 }
 
-function HomeActions({ prefix }: { prefix: string }) {
+function HomeActions({ prefix, locale }: { prefix: string; locale: Locale }) {
+  const t = getMessages(locale);
   const actions = [
     {
       slug: "jeunesse",
-      title: "Jeunesse",
-      summary: "Faire une place aux idées, aux compétences et à l'initiative de la nouvelle génération.",
+      title: t("home.youth"),
+      summary: t("home.youthCopy"),
     },
     {
       slug: "femmes",
-      title: "Femmes",
-      summary: "Reconnaître le rôle des femmes dans la vie publique, l'économie et la cohésion sociale.",
+      title: t("home.women"),
+      summary: t("home.womenCopy"),
     },
     {
       slug: "developpement",
-      title: "Développement",
-      summary: "Soutenir une économie productive, portée par les territoires et les savoir-faire locaux.",
+      title: t("home.development"),
+      summary: t("home.developmentCopy"),
     },
   ];
 
@@ -140,10 +148,10 @@ function HomeActions({ prefix }: { prefix: string }) {
     <section className="home-actions">
       <div className="container home-actions-layout">
         <div className="home-actions-intro">
-          <div className="home-section-label"><span>04</span> Nos actions</div>
-          <h2>Des priorités qui prennent racine dans le quotidien.</h2>
-          <p>Découvrez les engagements de l&apos;UNC pour une société plus solidaire et un développement ancré dans les réalités du pays.</p>
-          <Link href={`${prefix}/nos-actions/developpement`} className="home-text-link">Explorer le développement <ArrowRight size={17} /></Link>
+          <div className="home-section-label"><span>04</span> {t("home.actions")}</div>
+          <h2>{t("home.actionsTitle")}</h2>
+          <p>{t("home.actionsCopy")}</p>
+          <Link href={`${prefix}/nos-actions/developpement`} className="home-text-link">{t("home.exploreDevelopment")} <ArrowRight size={17} /></Link>
         </div>
         <div className="home-action-list">
           {actions.map((action, index) => (
@@ -162,14 +170,16 @@ function HomeActions({ prefix }: { prefix: string }) {
   );
 }
 
-function HomeNews({ prefix }: { prefix: string }) {
+function HomeNews({ prefix, locale }: { prefix: string; locale: Locale }) {
+  const t = getMessages(locale);
+  const news = getLocalizedNews(locale);
   return (
     <section className="home-news">
       <div className="container home-news-layout">
         <div className="home-news-intro">
-          <div className="home-section-label"><span>05</span> Actualités</div>
-          <h2>Les idées et les débats qui façonnent le pays.</h2>
-          <Link href={`${prefix}/actualites`} className="home-text-link">Toutes les actualités <ArrowRight size={17} /></Link>
+          <div className="home-section-label"><span>05</span> {t("home.news")}</div>
+          <h2>{t("home.newsTitle")}</h2>
+          <Link href={`${prefix}/actualites`} className="home-text-link">{t("home.allNews")} <ArrowRight size={17} /></Link>
         </div>
         <div className="home-news-list">
           {news.map((item, index) => (
@@ -187,19 +197,20 @@ function HomeNews({ prefix }: { prefix: string }) {
   );
 }
 
-function HomeInvitation({ prefix }: { prefix: string }) {
+function HomeInvitation({ prefix, locale }: { prefix: string; locale: Locale }) {
+  const t = getMessages(locale);
   return (
     <section className="home-invitation">
       <div className="container home-invitation-layout">
         <div>
-          <div className="home-section-label home-section-label-light"><span>06</span> S&apos;engager</div>
-          <h2>La nation se construit <em>avec vous.</em></h2>
+          <div className="home-section-label home-section-label-light"><span>06</span> {t("home.commit")}</div>
+          <h2>{t("home.commitTitle")}</h2>
         </div>
         <div className="home-invitation-aside">
-          <p>Partagez vos idées, vos compétences et votre énergie au service d&apos;un avenir commun.</p>
+          <p>{t("home.commitCopy")}</p>
           <div className="home-invitation-links">
-            <Link href={`${prefix}/rejoindre`} className="button button-white">Rejoindre l&apos;UNC <ArrowRight size={18} /></Link>
-            <Link href={`${prefix}/agenda`} className="home-invitation-secondary">Consulter l&apos;agenda <ArrowUpRight size={16} /></Link>
+            <Link href={`${prefix}/rejoindre`} className="button button-white">{t("common.join")} <ArrowRight size={18} /></Link>
+            <Link href={`${prefix}/agenda`} className="home-invitation-secondary">{t("home.consultAgenda")} <ArrowUpRight size={16} /></Link>
           </div>
         </div>
       </div>

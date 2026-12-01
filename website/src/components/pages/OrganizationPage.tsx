@@ -1,10 +1,14 @@
-export function OrganizationPage() {
+import { getMessages } from "@/i18n/messages";
+import type { Locale } from "@/i18n/config";
+
+export function OrganizationPage({ locale = "fr" }: { locale?: Locale }) {
+  const t = getMessages(locale);
   const levels = [
-    ["01","Congrès national","Autorité suprême","Adopte les grandes orientations politiques et statutaires."],
-    ["02","Président national","Présidence nationale","Incarne le parti et conduit la stratégie générale."],
-    ["03","Conseil national","Délibération","Relaye les orientations et garantit la cohérence nationale."],
-    ["04","Secrétariat général","Exécution","Coordonne les activités, organes et structures opérationnelles."],
-    ["05","Comités spécialisés","Expertise","Accompagne les politiques économiques, sociales et territoriales."],
+    ["01",t("org.congress"),t("org.supreme"),t("org.congressCopy")],
+    ["02",t("org.president"),t("org.presidence"),t("org.presidentCopy")],
+    ["03",t("org.council"),t("org.deliberation"),t("org.councilCopy")],
+    ["04",t("org.secretariat"),t("org.execution"),t("org.secretariatCopy")],
+    ["05",t("org.specialized"),t("org.expertise"),t("org.specializedCopy")],
   ];
   const territories = ["Inter-fédérations","Fédérations","Sous-fédérations","Sections","Cellules","Diaspora"];
 

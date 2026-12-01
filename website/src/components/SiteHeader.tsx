@@ -6,8 +6,10 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
 import { localeNames, locales, type Locale } from "@/i18n/config";
+import { getMessages } from "@/i18n/messages";
 
 export function SiteHeader({ locale = "fr" }: { locale?: Locale }) {
+  const t = getMessages(locale);
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
@@ -15,16 +17,16 @@ export function SiteHeader({ locale = "fr" }: { locale?: Locale }) {
   const partyMenuRef = useRef<HTMLDivElement>(null);
   const prefix = `/${locale}`;
   const partyLinks = [
-    ["Historique", "/le-parti/histoire"],
-    ["Nos actions", "/nos-actions/developpement"],
-    ["Nos valeurs", "/le-parti/vision"],
+    [t("header.history"), "/le-parti/histoire"],
+    [t("header.actions"), "/nos-actions/developpement"],
+    [t("header.values"), "/le-parti/vision"],
   ];
   const nav = [
-    ["Accueil", ""],
-    ["Actualités", "/actualites"],
-    ["Structures", "/structures"],
-    ["Médias", "/medias"],
-    ["Contact", "/contact"],
+    [t("common.home"), ""],
+    [t("header.news"), "/actualites"],
+    [t("header.structures"), "/structures"],
+    [t("header.media"), "/medias"],
+    [t("header.contact"), "/contact"],
   ];
 
   useEffect(() => {
@@ -46,7 +48,7 @@ export function SiteHeader({ locale = "fr" }: { locale?: Locale }) {
     <header className="site-header">
       <div className="utility-bar">
         <div className="container utility-inner">
-          <span>Union pour la Nation Congolaise</span>
+          <span>{t("home.kicker")}</span>
           <div className="language-wrap">
             <button className="language-button" onClick={() => setLanguageOpen(!languageOpen)} aria-expanded={languageOpen}>
               {locale.toUpperCase()} <ChevronDown size={13}/>
@@ -61,14 +63,14 @@ export function SiteHeader({ locale = "fr" }: { locale?: Locale }) {
               </div>
             )}
           </div>
-          <Link href={`${prefix}/recherche`} className="header-search" aria-label="Rechercher"><Search size={16}/></Link>
+          <Link href={`${prefix}/recherche`} className="header-search" aria-label={t("common.search")}><Search size={16}/></Link>
         </div>
       </div>
       <div className="container main-nav">
-        <Link href={prefix || "/"} className="brand" aria-label="Accueil UNC">
-          <Image src="/images/brand/logo.png" alt="Logo officiel de l'UNC" width={227} height={222} priority />
+        <Link href={prefix || "/"} className="brand" aria-label={`${t("common.home")} UNC`}>
+          <Image src="/images/brand/logo.png" alt={t("common.uncOfficialLogo")} width={227} height={222} priority />
         </Link>
-        <nav className="desktop-nav" aria-label="Navigation principale">
+        <nav className="desktop-nav" aria-label={t("common.primaryNavigation")}>
           <div className="party-menu" ref={partyMenuRef}>
             <button
               className="party-menu-trigger"
@@ -81,7 +83,7 @@ export function SiteHeader({ locale = "fr" }: { locale?: Locale }) {
               aria-expanded={partyOpen}
               aria-haspopup="true"
             >
-              Le Parti <ChevronDown size={13}/>
+              {t("common.party")} <ChevronDown size={13}/>
             </button>
             {partyOpen && (
               <div className="party-dropdown">
@@ -103,18 +105,18 @@ export function SiteHeader({ locale = "fr" }: { locale?: Locale }) {
             </Link>
           ))}
         </nav>
-        <Link href={`${prefix}/rejoindre`} className="join-button">Rejoindre l&apos;UNC</Link>
-        <button className="menu-button" onClick={() => setOpen(true)} aria-label="Ouvrir le menu"><Menu/></button>
+        <Link href={`${prefix}/rejoindre`} className="join-button">{t("common.join")}</Link>
+        <button className="menu-button" onClick={() => setOpen(true)} aria-label={t("common.openMenu")}><Menu/></button>
       </div>
       {open && (
         <div className="mobile-menu">
           <div className="mobile-menu-head">
-            <span>MENU</span>
-            <button onClick={() => setOpen(false)} aria-label="Fermer le menu"><X/></button>
+            <span>{t("common.menu")}</span>
+            <button onClick={() => setOpen(false)} aria-label={t("common.closeMenu")}><X/></button>
           </div>
           <nav>
             <details className="mobile-party">
-              <summary>Le Parti <ChevronDown size={18}/></summary>
+              <summary>{t("common.party")} <ChevronDown size={18}/></summary>
               <div>
                 {partyLinks.map(([label, href]) => (
                   <Link key={label} href={`${prefix}${href}`} onClick={() => setOpen(false)}>{label}</Link>
@@ -124,7 +126,7 @@ export function SiteHeader({ locale = "fr" }: { locale?: Locale }) {
             {nav.map(([label, href]) => (
               <Link key={label} href={`${prefix}${href}`} onClick={() => setOpen(false)}>{label}</Link>
             ))}
-            <Link href={`${prefix}/rejoindre`} className="join-button" onClick={() => setOpen(false)}>Rejoindre l&apos;UNC</Link>
+            <Link href={`${prefix}/rejoindre`} className="join-button" onClick={() => setOpen(false)}>{t("common.join")}</Link>
           </nav>
           <div className="mobile-languages">
             {locales.map((item) => <Link key={item} href={`/${item}`}>{item.toUpperCase()}</Link>)}

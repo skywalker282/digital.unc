@@ -47,3 +47,76 @@ export const pageDescriptions: Record<string, string> = {
   "politique-de-confidentialite": "Informations sur la confidentialité et l’utilisation des données sur le site de l’UNC.",
   accessibilite: "Informations sur l’accessibilité du site de l’Union pour la Nation Congolaise.",
 };
+
+import type { Locale } from "@/i18n/config";
+
+const navTranslations: Partial<Record<Locale, Record<string, { title?: string; description?: string }>>> = {
+  en: {
+    "le-parti": { title: "The Party", description: "Discover the history, vision, leadership and organization of the Union for the Congolese Nation." },
+    histoire: { title: "Our history" },
+    vision: { title: "Our vision" },
+    "projet-de-societe": { title: "Society project" },
+    direction: { title: "National presidency" },
+    organisation: { title: "Organization" },
+    jeunesse: { title: "Youth and entrepreneurship" },
+    femmes: { title: "Women, builders of the homeland" },
+    developpement: { title: "Social and economic development" },
+    actualites: { title: "News" },
+    communiques: { title: "Press releases" },
+    discours: { title: "Speeches" },
+    structures: { title: "Structures" },
+    medias: { title: "Media" },
+    agenda: { title: "Agenda" },
+    ressources: { title: "Resources" },
+    rejoindre: { title: "Join UNC" },
+    contact: { title: "Contact" },
+    recherche: { title: "Search" },
+    "mentions-legales": { title: "Legal notice" },
+    "politique-de-confidentialite": { title: "Privacy policy" },
+    accessibilite: { title: "Accessibility" },
+  },
+  ln: {
+    "le-parti": { title: "Parti", description: "Tala historie, emoniseli, boyangeli mpe organisation ya Union pour la Nation Congolaise." },
+    histoire: { title: "Historie na biso" }, vision: { title: "Emoniseli na biso" },
+    direction: { title: "Présidence nationale" }, organisation: { title: "Organisation" },
+    jeunesse: { title: "Bilenge" }, femmes: { title: "Basi" }, developpement: { title: "Bokoli" },
+    actualites: { title: "Nsango" }, structures: { title: "Biloko ya organisation" },
+    medias: { title: "Média" }, agenda: { title: "Agenda" }, ressources: { title: "Mikanda" },
+    rejoindre: { title: "Koyangana na UNC" }, contact: { title: "Kontaka" }, recherche: { title: "Boluki" },
+  },
+  sw: {
+    "le-parti": { title: "Chama", description: "Gundua historia, maono, uongozi na muundo wa Umoja wa Taifa la Congo." },
+    histoire: { title: "Historia yetu" }, vision: { title: "Maono yetu" },
+    direction: { title: "Urais wa kitaifa" }, organisation: { title: "Muundo" },
+    jeunesse: { title: "Vijana" }, femmes: { title: "Wanawake" }, developpement: { title: "Maendeleo" },
+    actualites: { title: "Habari" }, structures: { title: "Miundo" },
+    medias: { title: "Vyombo vya habari" }, agenda: { title: "Ajenda" }, ressources: { title: "Nyaraka" },
+    rejoindre: { title: "Jiunge na UNC" }, contact: { title: "Wasiliana" }, recherche: { title: "Tafuta" },
+  },
+  kg: {
+    "le-parti": { title: "Pati", description: "Monisa makala, diongi, bulanda mpi kimvuka ya Union pour la Nation Congolaise." },
+    histoire: { title: "Makala na beto" }, vision: { title: "Diongi na beto" },
+    direction: { title: "Balinga ya nsi" }, organisation: { title: "Kimvuka" },
+    jeunesse: { title: "Bana-bana" }, femmes: { title: "Bankento" }, developpement: { title: "Lutundu" },
+    actualites: { title: "Nsangu" }, structures: { title: "Bimane" }, medias: { title: "Média" },
+    agenda: { title: "Agenda" }, ressources: { title: "Mikanda" }, rejoindre: { title: "Vukisa na UNC" },
+    contact: { title: "Kwenda" }, recherche: { title: "Sosa" },
+  },
+  lu: {
+    "le-parti": { title: "Ditunga", description: "Tangila historia, dikenga, bulombodi ne bulongolodi bua Union pour la Nation Congolaise." },
+    histoire: { title: "Historia yetu" }, vision: { title: "Dikenga dietu" },
+    direction: { title: "Bu Prezidant" }, organisation: { title: "Bulongolodi" },
+    jeunesse: { title: "Bansongalume" }, femmes: { title: "Bakaji" }, developpement: { title: "Dikolesha" },
+    actualites: { title: "Makani" }, structures: { title: "Bikondo" }, medias: { title: "Media" },
+    agenda: { title: "Agenda" }, ressources: { title: "Ma-diploma" }, rejoindre: { title: "Dijadika ne UNC" },
+    contact: { title: "Kontak" }, recherche: { title: "Tshinka" },
+  },
+};
+
+export function getPageTitle(key: string, locale: Locale): string {
+  return navTranslations[locale]?.[key]?.title ?? pageTitles[key] ?? key;
+}
+
+export function getPageDescription(route: string, locale: Locale): string {
+  return navTranslations[locale]?.[route]?.description ?? pageDescriptions[route] ?? "";
+}
