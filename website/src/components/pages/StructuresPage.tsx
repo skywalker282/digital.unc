@@ -7,19 +7,18 @@ import { provinces } from "@/data/provinces";
 import { getMessages } from "@/i18n/messages";
 import type { Locale } from "@/i18n/config";
 
-const structureLevels = [
-  ["01", "National", "Coordination générale et orientations nationales"],
-  ["02", "Inter-fédérations", "Coordination des structures provinciales"],
-  ["03", "Fédérations", "Organisation territoriale provinciale"],
-  ["04", "Sous-fédérations", "Relais des activités locales"],
-  ["05", "Sections & cellules", "Ancrage de proximité et mobilisation"],
-  ["06", "Diaspora", "Communautés congolaises à l’étranger"],
-];
-
 export function StructuresPage({ locale = "fr" }: { locale?: Locale }) {
   const t = getMessages(locale);
   const [query, setQuery] = useState("");
   const [selectedProvince, setSelectedProvince] = useState("Kinshasa");
+  const structureLevels = [
+    ["01", t("structures.level.national"), t("structures.level.nationalCopy")],
+    ["02", t("structures.level.inter"), t("structures.level.interCopy")],
+    ["03", t("structures.level.federations"), t("structures.level.federationsCopy")],
+    ["04", t("structures.level.sub"), t("structures.level.subCopy")],
+    ["05", t("structures.level.sections"), t("structures.level.sectionsCopy")],
+    ["06", t("structures.level.diaspora"), t("structures.level.diasporaCopy")],
+  ];
 
   const filteredProvinces = useMemo(
     () => provinces.filter((province) => province.toLocaleLowerCase("fr").includes(query.toLocaleLowerCase("fr"))),
@@ -35,7 +34,7 @@ export function StructuresPage({ locale = "fr" }: { locale?: Locale }) {
           <div className="structures-hero-title">
             <div>
               <p>{t("structures.national")}<br/>{t("structures.local")}</p>
-              <h1>Présents sur<br/><em>tout le territoire.</em></h1>
+              <h1>{t("structures.present")}</h1>
             </div>
             <div className="structures-stat">
               <b>26</b>
@@ -53,9 +52,9 @@ export function StructuresPage({ locale = "fr" }: { locale?: Locale }) {
       <section className="structures-map-section">
         <div className="container structures-map-layout">
           <div className="structures-map-intro">
-            <span className="structures-index">01 / Le territoire</span>
-            <h2>Une nation,<br/><em>26 provinces.</em></h2>
-            <p>Découvrez le découpage provincial de la République démocratique du Congo et explorez les structures territoriales de l’UNC.</p>
+            <span className="structures-index">01 / {t("structures.territory")}</span>
+            <h2>{t("structures.nationProvinces")}</h2>
+            <p>{t("structures.mapCopy")}</p>
             <div className="structures-selected">
               <MapPin size={16}/>
               <div><small>{t("structures.selectProvince")}</small><strong>{selectedProvince}</strong></div>
@@ -66,7 +65,7 @@ export function StructuresPage({ locale = "fr" }: { locale?: Locale }) {
               <div className="map-coordinate map-coordinate-top">RDC · 26 PROVINCES</div>
               <Image
                 src="/images/structures/dr-congo-provinces.svg"
-                alt="Carte administrative vierge des 26 provinces de la République démocratique du Congo"
+                alt={t("structures.mapAlt")}
                 fill
                 sizes="(max-width: 820px) 100vw, 58vw"
                 unoptimized
@@ -75,7 +74,7 @@ export function StructuresPage({ locale = "fr" }: { locale?: Locale }) {
             </div>
             <figcaption>
               <span>Carte : Afrogindahood / NordNordWest · CC BY-SA 4.0</span>
-              <a href="https://commons.wikimedia.org/wiki/File:DR_Congo_Provinces_Blank.svg" target="_blank" rel="noreferrer">Détails de la licence</a>
+              <a href="https://commons.wikimedia.org/wiki/File:DR_Congo_Provinces_Blank.svg" target="_blank" rel="noreferrer">{t("structures.mapLicense")}</a>
             </figcaption>
           </figure>
         </div>
@@ -100,7 +99,7 @@ export function StructuresPage({ locale = "fr" }: { locale?: Locale }) {
             </label>
           </div>
           <div className="province-directory">
-            <div className="province-directory-list" aria-label="Liste des provinces">
+            <div className="province-directory-list" aria-label={t("structures.provinceList")}>
               {filteredProvinces.map((province, index) => (
                 <button
                   type="button"
@@ -130,9 +129,9 @@ export function StructuresPage({ locale = "fr" }: { locale?: Locale }) {
       <section className="structures-levels">
         <div className="container">
           <div className="structures-levels-heading">
-            <span className="structures-index">03 / Notre organisation</span>
-            <h2>Une structure à chaque échelle.</h2>
-            <p>Un réseau qui relie les organes nationaux aux territoires, aux communautés et aux Congolais de la diaspora.</p>
+            <span className="structures-index">03 / {t("structures.organization")}</span>
+            <h2>{t("structures.structureScale")}</h2>
+            <p>{t("structures.network")}</p>
           </div>
           <div className="structures-level-list">
             {structureLevels.map(([number, title, description]) => (
