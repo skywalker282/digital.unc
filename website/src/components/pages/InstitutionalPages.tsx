@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { siteUrl } from "@/lib/site";
 import { getMessages } from "@/i18n/messages";
 import type { Locale } from "@/i18n/config";
+import { ResourceLibrary } from "@/components/pages/ResourceLibrary";
 
 type InstitutionalCopy = {
   heading: string;
@@ -11,6 +12,18 @@ type InstitutionalCopy = {
 };
 
 const institutionalCopyBySlug: Record<string, InstitutionalCopy> = {
+  "nos-elus": {
+    heading: "Les élus de l’UNC, au service des citoyens.",
+    paragraphs: [
+      "Cette rubrique présentera les représentants élus et leurs responsabilités. Les informations seront publiées après validation par les instances compétentes.",
+    ],
+  },
+  donner: {
+    heading: "Soutenez l’action de l’UNC.",
+    paragraphs: [
+      "Le paiement en ligne sera disponible prochainement. La page sera connectée à un agrégateur de paiement.",
+    ],
+  },
   "projet-de-societe": {
     heading: "Une ambition nationale, des réponses concrètes.",
     paragraphs: [
@@ -77,30 +90,8 @@ export function AgendaPage({ locale = "fr" }: { locale?: Locale }) {
   );
 }
 
-export function ResourcesPage({ locale = "fr" }: { locale?: Locale }) {
-  const t = getMessages(locale);
-  const documents = [
-    [t("resources.statutory"),t("resources.statutoryCopy")],
-    [t("resources.project"),t("resources.projectCopy")],
-    [t("resources.declarations"),t("resources.declarationsCopy")],
-    [t("resources.resolutions"),t("resources.resolutionsCopy")],
-    [t("resources.reports"),t("resources.reportsCopy")],
-  ];
-  return (
-    <section className="container resources-page">
-      <div className="resources-page-intro">
-        <div><span>Repères documentaires</span><h2>Des idées aux textes de référence.</h2><p>Les documents sont présentés avec leur référence institutionnelle lorsqu&apos;ils sont publiés et validés.</p></div>
-        <div className="resources-emblem" aria-hidden="true"><span>UNC</span><i/></div>
-      </div>
-      <div className="document-list">{documents.map(([document,description],index)=>(
-        <article key={document}>
-          <b>{String(index + 1).padStart(2,"0")}</b>
-          <div><span>Nature du document</span><h2>{document}</h2><p>{description}</p></div>
-          <em>Type de contenu</em>
-        </article>
-      ))}</div>
-    </section>
-  );
+export function ResourcesPage() {
+  return <ResourceLibrary/>;
 }
 
 export function GenericInstitutionalPage({ slug, prefix, locale = "fr" }: { slug: string[]; prefix: string; locale?: Locale }) {

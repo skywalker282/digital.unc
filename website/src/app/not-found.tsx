@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Search } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -16,7 +15,7 @@ export default function NotFound() {
         <div className="container not-found-inner">
           <div className="not-found-code" aria-label="Erreur 404">
             <span>4</span>
-            <span className="not-found-wheel"><Image src="/images/brand/logo.png" alt="" width={105} height={105}/></span>
+            <span>0</span>
             <span>4</span>
           </div>
           <div className="not-found-copy">

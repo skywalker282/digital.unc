@@ -13,28 +13,54 @@ export function SiteHeader({ locale = "fr" }: { locale?: Locale }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
-  const [partyOpen, setPartyOpen] = useState(false);
-  const partyMenuRef = useRef<HTMLDivElement>(null);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
   const prefix = `/${locale}`;
-  const partyLinks = [
-    [t("header.history"), "/le-parti/histoire"],
-    [t("header.actions"), "/nos-actions/developpement"],
-    [t("header.values"), "/le-parti/vision"],
+  const navGroups = [
+    {
+      id: "about",
+      label: t("header.about"),
+      links: [
+        { label: t("header.history"), href: `${prefix}/le-parti/histoire` },
+        { label: t("header.president"), href: `${prefix}/le-parti/direction` },
+        { label: t("header.secretary"), href: `${prefix}/le-parti/secretariat-general` },
+      ],
+    },
+    { label: t("header.organs"), href: `${prefix}/le-parti/organisation` },
+    { label: t("header.elected"), href: `${prefix}/nos-elus` },
+    { label: t("header.specializedBranches"), href: `${prefix}/branches-specialisees` },
+    {
+      id: "interfederations",
+      label: t("header.interfederations"),
+      links: [
+        { label: t("header.diaspora"), href: `${prefix}/interfederations/diaspora` },
+        { label: t("header.drc"), href: `${prefix}/interfederations/rdc` },
+      ],
+    },
+    { label: t("header.documentation"), href: `${prefix}/ressources` },
+    { label: t("header.news"), href: `${prefix}/actualites` },
+    { label: t("header.contact"), href: `${prefix}/contact` },
   ];
-  const nav = [
-    [t("common.home"), ""],
-    [t("header.news"), "/actualites"],
-    [t("header.structures"), "/structures"],
-    [t("header.media"), "/medias"],
-    [t("header.contact"), "/contact"],
+  const actionLinks = [
+    { label: t("header.give"), href: `${prefix}/donner`, className: "header-action header-action-give" },
+    { label: t("header.membership"), href: `${prefix}/rejoindre`, className: "header-action header-action-membership" },
+    { label: "MyUNC", href: `${prefix}/app/login`, className: "header-action header-action-myunc" },
   ];
 
   useEffect(() => {
+    const updateScrollState = () => setScrolled(window.scrollY > 24);
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
+
+  useEffect(() => {
     const closeMenus = (event: MouseEvent) => {
-      if (!partyMenuRef.current?.contains(event.target as Node)) setPartyOpen(false);
+      if (!navRef.current?.contains(event.target as Node)) setOpenDropdown(null);
     };
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setPartyOpen(false);
+      if (event.key === "Escape") setOpenDropdown(null);
     };
     document.addEventListener("mousedown", closeMenus);
     document.addEventListener("keydown", closeOnEscape);
@@ -45,10 +71,10 @@ export function SiteHeader({ locale = "fr" }: { locale?: Locale }) {
   }, []);
 
   return (
-    <header className="site-header">
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="utility-bar">
         <div className="container utility-inner">
-          <span>{t("home.kicker")}</span>
+          <span>{t("header.motto")}</span>
           <div className="language-wrap">
             <button className="language-button" onClick={() => setLanguageOpen(!languageOpen)} aria-expanded={languageOpen}>
               {locale.toUpperCase()} <ChevronDown size={13}/>
@@ -70,42 +96,53 @@ export function SiteHeader({ locale = "fr" }: { locale?: Locale }) {
         <Link href={prefix || "/"} className="brand" aria-label={`${t("common.home")} UNC`}>
           <Image src="/images/brand/logo.png" alt={t("common.uncOfficialLogo")} width={227} height={222} priority />
         </Link>
-        <nav className="desktop-nav" aria-label={t("common.primaryNavigation")}>
-          <div className="party-menu" ref={partyMenuRef}>
-            <button
-              className="party-menu-trigger"
-              onClick={() => setPartyOpen(!partyOpen)}
-              onBlur={(event) => {
-                if (!event.currentTarget.parentElement?.contains(event.relatedTarget as Node)) {
-                  setPartyOpen(false);
-                }
-              }}
-              aria-expanded={partyOpen}
-              aria-haspopup="true"
-            >
-              {t("common.party")} <ChevronDown size={13}/>
-            </button>
-            {partyOpen && (
-              <div className="party-dropdown">
-                {partyLinks.map(([label, href]) => (
-                  <Link key={label} href={`${prefix}${href}`} onClick={() => setPartyOpen(false)}>
-                    {label}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-          {nav.map(([label, href]) => (
+        <nav className="desktop-nav" aria-label={t("common.primaryNavigation")} ref={navRef}>
+          {navGroups.map((item) => "links" in item ? (
+            <div className="nav-dropdown" key={item.id}>
+              <button
+                className="nav-dropdown-trigger"
+                onClick={() => setOpenDropdown(openDropdown === item.id ? null : item.id)}
+                onBlur={(event) => {
+                  if (!event.currentTarget.parentElement?.contains(event.relatedTarget as Node)) {
+                    setOpenDropdown(null);
+                  }
+                }}
+                aria-expanded={openDropdown === item.id}
+                aria-haspopup="true"
+              >
+                {item.label} <ChevronDown size={13}/>
+              </button>
+              {openDropdown === item.id && (
+                <div className="nav-dropdown-menu">
+                  {item.links.map((link) => (
+                    <Link
+                      key={link.label}
+                      href={link.href}
+                      onClick={() => setOpenDropdown(null)}
+                      aria-current={pathname === link.href.split("#")[0] ? "page" : undefined}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
             <Link
-              key={label}
-              href={`${prefix}${href}`}
-              aria-current={pathname === `${prefix}${href}` ? "page" : undefined}
+              key={item.label}
+              href={item.href}
+              onClick={() => setOpenDropdown(null)}
+              aria-current={pathname === item.href.split("#")[0] ? "page" : undefined}
             >
-              {label}
+              {item.label}
             </Link>
           ))}
         </nav>
-        <Link href={`${prefix}/rejoindre`} className="join-button">{t("common.join")}</Link>
+        <div className="header-actions">
+          {actionLinks.map(({ label, href, className }) => (
+            <Link key={label} href={href} className={className}>{label}</Link>
+          ))}
+        </div>
         <button className="menu-button" onClick={() => setOpen(true)} aria-label={t("common.openMenu")}><Menu/></button>
       </div>
       {open && (
@@ -115,18 +152,21 @@ export function SiteHeader({ locale = "fr" }: { locale?: Locale }) {
             <button onClick={() => setOpen(false)} aria-label={t("common.closeMenu")}><X/></button>
           </div>
           <nav>
-            <details className="mobile-party">
-              <summary>{t("common.party")} <ChevronDown size={18}/></summary>
-              <div>
-                {partyLinks.map(([label, href]) => (
-                  <Link key={label} href={`${prefix}${href}`} onClick={() => setOpen(false)}>{label}</Link>
-                ))}
-              </div>
-            </details>
-            {nav.map(([label, href]) => (
-              <Link key={label} href={`${prefix}${href}`} onClick={() => setOpen(false)}>{label}</Link>
+            {navGroups.map((item) => "links" in item ? (
+              <details className="mobile-nav-group" key={item.id}>
+                <summary>{item.label} <ChevronDown size={18}/></summary>
+                <div>
+                  {item.links.map((link) => (
+                    <Link key={link.label} href={link.href} onClick={() => setOpen(false)}>{link.label}</Link>
+                  ))}
+                </div>
+              </details>
+            ) : (
+              <Link key={item.label} href={item.href} onClick={() => setOpen(false)}>{item.label}</Link>
             ))}
-            <Link href={`${prefix}/rejoindre`} className="join-button" onClick={() => setOpen(false)}>{t("common.join")}</Link>
+            {actionLinks.map(({ label, href, className }) => (
+              <Link key={label} href={href} className={className} onClick={() => setOpen(false)}>{label}</Link>
+            ))}
           </nav>
           <div className="mobile-languages">
             {locales.map((item) => <Link key={item} href={`/${item}`}>{item.toUpperCase()}</Link>)}

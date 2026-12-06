@@ -6,6 +6,7 @@ Supplementary editorial photography is stored locally for the production website
 |---|---|
 | brand/logo.png | Official UNC logo asset supplied with the project |
 | leadership/vital-kamerhe.png | Wikimedia Commons, Vital Kamerhe portrait, reuse subject to Commons terms |
+| leadership/billy kambale.jpeg | Portrait supplied in the project workspace for the Secrétaire général profile; confirm attribution and reuse terms before production |
 | structures/dr-congo-provinces.svg | Afrogindahood, based on work by NordNordWest, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:DR_Congo_Provinces_Blank.svg |
 | hero/home-hero.jpg | Wikimedia Commons: https://commons.wikimedia.org/wiki/File:A_view_of_Congo_River_from_Kinshasa,_Democratic_Republic_of_the_Congo_(DRC).jpg |
 | history/history-hero.jpg | Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Palais_du_Peuple_(Kinshasa)_(4998388004).jpg |

@@ -84,7 +84,7 @@ export function StructuresPage({ locale = "fr" }: { locale?: Locale }) {
         <div className="container">
           <div className="structures-directory-head">
             <div>
-              <span className="structures-index">02 / {t("structures.directory")}</span>
+              <span id="rdc" className="structures-index">02 / {t("structures.directory")}</span>
               <h2>{t("structures.chooseProvince")}.</h2>
             </div>
             <label className="province-search">
@@ -135,7 +135,7 @@ export function StructuresPage({ locale = "fr" }: { locale?: Locale }) {
           </div>
           <div className="structures-level-list">
             {structureLevels.map(([number, title, description]) => (
-              <article key={number}>
+              <article id={number === "06" ? "diaspora" : undefined} key={number}>
                 <span>{number}</span>
                 <h3>{title}</h3>
                 <p>{description}</p>

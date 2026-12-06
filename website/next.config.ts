@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   cacheComponents: false,
   turbopack: {
     rules: {
-      "*.css": {
+      "src/app/globals.css": {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },

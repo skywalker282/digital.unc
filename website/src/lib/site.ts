@@ -13,6 +13,17 @@ if (siteUrl && siteUrl.protocol !== "https:" && siteUrl.protocol !== "http:") {
   throw new Error("NEXT_PUBLIC_SITE_URL must use HTTP or HTTPS.");
 }
 
+const configuredStrapiUrl =
+  process.env.NEXT_PUBLIC_STRAPI_URL?.trim() || "https://coreunc.salemcapital.cd";
+
+const parsedStrapiUrl = new URL(configuredStrapiUrl);
+
+if (parsedStrapiUrl.protocol !== "https:" && parsedStrapiUrl.protocol !== "http:") {
+  throw new Error("NEXT_PUBLIC_STRAPI_URL must use HTTP or HTTPS.");
+}
+
+export const strapiApiUrl = parsedStrapiUrl.origin;
+
 export const publicRoutes = [
   { path: "/fr", priority: 1 },
   { path: "/fr/le-parti", priority: 0.9 },

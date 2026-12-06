@@ -12,8 +12,14 @@ import {
   HistoryPage,
   VisionPage,
   DirectionPage,
+  SecretaryGeneralPage,
 } from "@/components/pages/PartyPages";
 import { OrganizationPage } from "@/components/pages/OrganizationPage";
+import {
+  ElectedOfficialsPage,
+  InterfederationPage,
+  SpecializedBranchesPage,
+} from "@/components/pages/PoliticalPages";
 import { ActionPage, DevelopmentPage } from "@/components/pages/ActionPages";
 import {
   NewsPage,
@@ -147,6 +153,8 @@ export default async function LocalizedPage({
 function usesCustomHero(slug: string[]) {
   if (slug[0] === "nos-actions") return true;
   if (slug[0] === "le-parti" && slug[1] === "histoire") return true;
+  if (slug[0] === "le-parti" && ["direction","secretariat-general","organisation"].includes(slug[1])) return true;
+  if (["nos-elus","branches-specialisees","interfederations","ressources"].includes(slug[0])) return true;
   if (slug[0] === "actualites") {
     return true;
   }
@@ -155,7 +163,10 @@ function usesCustomHero(slug: string[]) {
 
 function isSupportedRoute(slug: string[]) {
   if (slug[0] === "le-parti") {
-    return slug.length === 1 || ["histoire","vision","projet-de-societe","direction","organisation"].includes(slug[1]);
+    return slug.length === 1 || ["histoire","vision","projet-de-societe","direction","secretariat-general","organisation"].includes(slug[1]);
+  }
+  if (slug[0] === "interfederations") {
+    return slug.length === 2 && ["diaspora","rdc"].includes(slug[1]);
   }
   if (slug[0] === "nos-actions") {
     return slug.length === 2 && ["jeunesse","femmes","developpement"].includes(slug[1]);
@@ -174,8 +185,8 @@ function isSupportedRoute(slug: string[]) {
   }
 
   return slug.length === 1 && [
-    "medias","agenda","ressources","rejoindre","contact","recherche",
-    "mentions-legales","politique-de-confidentialite","accessibilite",
+    "medias","agenda","ressources","donner","rejoindre","contact","recherche",
+    "nos-elus","branches-specialisees","mentions-legales","politique-de-confidentialite","accessibilite",
   ].includes(slug[0]);
 }
 
@@ -196,8 +207,9 @@ function ContentPage({
     const section = slug[1];
     if (section === "histoire") return <HistoryPage prefix={prefix} locale={locale}/>;
     if (section === "vision") return <VisionPage prefix={prefix} locale={locale}/>;
-    if (section === "direction") return <DirectionPage locale={locale}/>;
-    if (section === "organisation") return <OrganizationPage locale={locale}/>;
+    if (section === "direction") return <DirectionPage/>;
+    if (section === "secretariat-general") return <SecretaryGeneralPage/>;
+    if (section === "organisation") return <OrganizationPage/>;
   }
 
   if (slug[0] === "nos-actions") {
@@ -216,7 +228,10 @@ function ContentPage({
 
   if (slug[0] === "medias") return <MediaPage locale={locale}/>;
   if (slug[0] === "agenda") return <AgendaPage locale={locale}/>;
-  if (slug[0] === "ressources") return <ResourcesPage locale={locale}/>;
+  if (slug[0] === "ressources") return <ResourcesPage/>;
+  if (slug[0] === "nos-elus") return <ElectedOfficialsPage locale={locale}/>;
+  if (slug[0] === "branches-specialisees") return <SpecializedBranchesPage/>;
+  if (slug[0] === "interfederations") return <InterfederationPage region={slug[1] as "rdc" | "diaspora"} locale={locale}/>;
   if (slug[0] === "rejoindre") return <MembershipPage prefix={prefix} locale={locale}/>;
   if (slug[0] === "contact") return <ContactPage prefix={prefix} locale={locale}/>;
   if (slug[0] === "recherche") return <SearchPage prefix={prefix} query={query} locale={locale}/>;

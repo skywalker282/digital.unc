@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getLocalizedHistory } from "@/data/history";
 import { getMessages } from "@/i18n/messages";
 import type { Locale } from "@/i18n/config";
@@ -288,39 +288,172 @@ export function VisionPage({ prefix, locale = "fr" }: { prefix: string; locale?:
   );
 }
 
-export function DirectionPage({ locale = "fr" }: { locale?: Locale }) {
-  const t = getMessages(locale);
-  const organs = [
-    ["01",t("party.presidence"),t("party.presidenceOrganCopy")],
-    ["02",t("party.politicalBureau"),t("party.politicalBureauCopy")],
-    ["03",t("party.secretariat"),t("party.secretariatCopy")],
-    ["04",t("party.nationalCouncil"),t("party.nationalCouncilCopy")],
-  ];
+type LeaderDetail = { label: string; value: string };
+type LeaderValue = { title: string; description: string };
+type LeaderSource = { label: string; href: string };
+type LeaderProfileProps = {
+  name: string;
+  role: string;
+  sectionLabel: string;
+  summary: string;
+  image?: string;
+  initials: string;
+  details: LeaderDetail[];
+  visionTitle: string;
+  visionCopy: string;
+  values: LeaderValue[];
+  socials: LeaderSource[];
+  sources: LeaderSource[];
+  portraitNote?: string;
+};
+
+function LeaderProfile({
+  name,
+  role,
+  sectionLabel,
+  summary,
+  image,
+  initials,
+  details,
+  visionTitle,
+  visionCopy,
+  values,
+  socials,
+  sources,
+  portraitNote,
+}: LeaderProfileProps) {
   return (
-    <main className="leadership-experience">
-      <section className="leader-portrait-section">
-        <div className="container leader-portrait-grid">
-          <div className="leader-photo">
-            <Image src="/images/leadership/vital-kamerhe.png" alt="Vital Kamerhe" fill sizes="(max-width:800px) 100vw, 45vw"/>
-            <span>Présidence nationale</span>
+    <main className="leader-profile-page">
+      <section className="leader-profile-hero">
+        <div className="container leader-profile-hero-inner">
+          <div className={`leader-profile-portrait${image ? "" : " has-monogram"}`}>
+            {image ? (
+              <Image src={image} alt={`Portrait de ${name}`} fill sizes="(max-width:800px) 100vw, 42vw"/>
+            ) : (
+              <span className="leader-profile-monogram" aria-hidden="true">{initials}</span>
+            )}
+            <span className="leader-profile-portrait-label">{portraitNote ?? role}</span>
           </div>
-          <div className="leader-bio">
-            <div className="section-index">Présidence nationale / 01</div>
-            <h2>Vital Kamerhe</h2>
-            <p className="leader-role">Président national de l’UNC</p>
-            <p>Vital Kamerhe est une figure de la vie politique congolaise contemporaine. Fondateur de l’UNC, il conduit les orientations nationales du parti depuis sa création en 2010.</p>
-            <p>Sa trajectoire publique comprend des responsabilités parlementaires et exécutives, ainsi que la présidence de l’Assemblée nationale en mai 2024.</p>
+          <div className="leader-profile-heading">
+            <span>{sectionLabel}</span>
+            <h1>{name}</h1>
+            <p className="leader-profile-role">{role}</p>
+            <p className="leader-profile-summary">{summary}</p>
+            <a className="leader-profile-more" href="#parcours">Découvrir le parcours <ArrowRight size={17}/></a>
           </div>
         </div>
+        <span className="leader-profile-watermark" aria-hidden="true">UNC</span>
       </section>
-      <section className="leadership-organs">
-        <div className="container">
-          <div className="leadership-organs-head"><div><span>Présidence nationale</span><h2>Des organes complémentaires.</h2></div><p>Les organes structurent la vie interne et la représentation publique du parti.</p></div>
-          <div className="leadership-organs-grid">{organs.map(([number,title,text]) => (
-            <article key={number}><b>{number}</b><h3>{title}</h3><p>{text}</p></article>
-          ))}</div>
+
+      <section className="container leader-profile-details" id="parcours">
+        <div className="leader-profile-story">
+          <span className="leader-profile-kicker">Parcours public</span>
+          <h2>Un engagement<br/><em>au service du pays.</em></h2>
+          <p>{summary}</p>
+          <div className="leader-profile-timeline">
+            {details.map((detail, index) => (
+              <article key={detail.label}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <div><h3>{detail.label}</h3><p>{detail.value}</p></div>
+              </article>
+            ))}
+          </div>
+        </div>
+        <aside className="leader-profile-vision">
+          <span>Vision et responsabilités</span>
+          <h2>{visionTitle}</h2>
+          <p>{visionCopy}</p>
+          <div className="leader-profile-values">
+            {values.map((value, index) => (
+              <article key={value.title}><b>{String(index + 1).padStart(2, "0")}</b><div><h3>{value.title}</h3><p>{value.description}</p></div></article>
+            ))}
+          </div>
+        </aside>
+      </section>
+
+      <section className="leader-profile-links">
+        <div className="container leader-profile-links-inner">
+          <div>
+            <span>Liens publics et références</span>
+            <h2>Pour aller plus loin.</h2>
+            <p>Les biographies synthétisent des sources publiques et restent à valider par les intéressés. Les comptes personnels et coordonnées sont affichés uniquement lorsqu’ils peuvent être reliés à une source vérifiable.</p>
+          </div>
+          <div className="leader-profile-link-groups">
+            <div><h3>Réseaux et profils</h3>
+              {socials.length ? socials.map((link) => (
+                <a key={link.href} href={link.href} target="_blank" rel="noreferrer">{link.label}<ArrowUpRight size={16}/></a>
+              )) : <p className="leader-profile-unconfirmed">Aucun compte social personnel vérifié pour publication.</p>}
+            </div>
+            <div><h3>Sources biographiques</h3>
+              {sources.map((link) => (
+                <a key={link.href} href={link.href} target="_blank" rel="noreferrer">{link.label}<ArrowUpRight size={16}/></a>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </main>
+  );
+}
+
+export function DirectionPage() {
+  return (
+    <LeaderProfile
+      name="Vital Kamerhe"
+      role="Président national de l’UNC"
+      sectionLabel="Direction nationale · UNC"
+      summary="Économiste et homme politique congolais, Vital Kamerhe a lancé l’Union pour la Nation Congolaise en 2010. Son parcours public comprend des responsabilités gouvernementales et parlementaires."
+      image="/images/leadership/vital-kamerhe.png"
+      initials="VK"
+      details={[
+        { label: "Formation", value: "Licence en sciences économiques, Université de Kinshasa (1987)." },
+        { label: "Engagement politique", value: "Fondateur de l’UNC, lancée en décembre 2010." },
+        { label: "Responsabilités publiques", value: "Président de l’Assemblée nationale de 2006 à 2009, puis de 2024 à 2025." },
+      ]}
+      visionTitle="Unité, compétence et progrès partagé."
+      visionCopy="Cette présentation reprend les principes généraux portés par l’UNC ; elle ne constitue pas une citation personnelle attribuée à Vital Kamerhe."
+      values={[
+        { title: "Unité nationale", description: "Faire de la diversité du pays une force collective." },
+        { title: "Compétence", description: "Placer le mérite et la responsabilité au cœur de l’action." },
+        { title: "Travail productif", description: "Encourager la création de valeur et le développement des territoires." },
+        { title: "Justice sociale", description: "Faire du progrès une ambition partagée." },
+      ]}
+      socials={[{ label: "X · Vital Kamerhe", href: "https://x.com/VitalKamerhe1" }]}
+      sources={[
+        { label: "Biographie et parcours (Wikipédia)", href: "https://fr.wikipedia.org/wiki/Vital_Kamerhe" },
+        { label: "Notice biographique (Wikidata)", href: "https://www.wikidata.org/wiki/Q981106" },
+      ]}
+    />
+  );
+}
+
+export function SecretaryGeneralPage() {
+  return (
+    <LeaderProfile
+      name="Billy Kambale"
+      role="Secrétaire général de l’UNC"
+      sectionLabel="Secrétariat général · UNC"
+      summary="Politologue congolais, Billy Kambale a exercé des responsabilités dans le secteur public et au sein de l’UNC. Il a été nommé Secrétaire général du parti en 2021."
+      image="/images/leadership/billy%20kambale.jpeg"
+      initials="BK"
+      portraitNote="Secrétariat général · UNC"
+      details={[
+        { label: "Formation", value: "Licence en politiques internationales, Université de Kinshasa." },
+        { label: "Parcours public", value: "Ancien ministre de la Jeunesse et de la Nouvelle citoyenneté (2019–2021) et conseiller politique à la Présidence de la République." },
+        { label: "Responsabilité à l’UNC", value: "Nommé Secrétaire général en juin 2021." },
+      ]}
+      visionTitle="Jeunesse, citoyenneté et engagement collectif."
+      visionCopy="Ces thèmes sont documentés dans son parcours ministériel. Aucune déclaration de vision personnelle ou de programme du Secrétariat général n’est attribuée ici sans publication officielle vérifiable."
+      values={[
+        { title: "Jeunesse", description: "Un domaine central de son expérience gouvernementale." },
+        { title: "Nouvelle citoyenneté", description: "Un portefeuille ministériel consacré à la participation citoyenne." },
+        { title: "Coordination politique", description: "Une responsabilité exercée auprès de la Présidence de la République." },
+      ]}
+      socials={[]}
+      sources={[
+        { label: "Notice biographique · Banque africaine de développement", href: "https://aec.afdb.org/fr/speakers/billy-eraston-kambale-tsongo" },
+        { label: "Biographie et références (Wikipédia)", href: "https://fr.wikipedia.org/wiki/Billy_Kambale" },
+      ]}
+    />
   );
 }
