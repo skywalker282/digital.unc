@@ -4,6 +4,7 @@
   display: grid;
   place-items: center;
   min-height: 640px;
+  overflow-x: clip;
   padding: 56px 24px calc(var(--footer-top-radius) + 56px);
   background:
     radial-gradient(circle at 88% 18%, rgba(199, 25, 50, .055), transparent 230px),

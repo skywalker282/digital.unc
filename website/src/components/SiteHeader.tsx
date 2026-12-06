@@ -8,6 +8,10 @@ import { ChevronDown, Menu, Search, X } from "lucide-react";
 import { localeNames, locales, type Locale } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
 
+type NavigationGroup =
+  | { id: string; label: string; links: Array<{ label: string; href: string }> }
+  | { label: string; href: string };
+
 export function SiteHeader({ locale = "fr" }: { locale?: Locale }) {
   const t = getMessages(locale);
   const pathname = usePathname();
@@ -17,7 +21,7 @@ export function SiteHeader({ locale = "fr" }: { locale?: Locale }) {
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const prefix = `/${locale}`;
-  const navGroups = [
+  const navGroups: NavigationGroup[] = [
     {
       id: "about",
       label: t("header.about"),
