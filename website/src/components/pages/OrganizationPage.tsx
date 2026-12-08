@@ -21,7 +21,7 @@ const organs = [
   },
   {
     number: "04",
-    image: "/images/history/history-hero.jpg",
+    image: "/images/history/history-hero.jpeg",
   },
   {
     number: "05",

@@ -790,7 +790,7 @@ export function HistoryPage({ prefix, locale = "fr" }: { prefix: string; locale?
   return (
     <main className="history-experience">
       <section className="history-hero">
-        <Image src="/images/history/history-hero.jpg" alt={c[3]} fill priority sizes="100vw"/>
+        <Image src="/images/history/history-hero.jpeg" alt={c[3]} fill priority sizes="100vw"/>
         <div className="history-hero-shade"/>
         <div className="container history-hero-inner">
           <div className="section-index light">{c[0]}</div>

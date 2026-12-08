@@ -74,7 +74,6 @@ export function ResourceLibrary({ locale = "fr" }: { locale?: Locale }) {
               <div className="resource-cover-mark" aria-hidden="true">UNC</div>
               <span className="resource-cover-category">{document.category}</span>
               <h2>{document.title}</h2>
-              <span className="resource-cover-note">{copy("resource.coverNote")}</span>
               <span className="resource-cover-index">{String(index + 1).padStart(2, "0")}</span>
             </div>
             <div className="resource-document-details">
@@ -120,7 +119,6 @@ export function ResourceLibrary({ locale = "fr" }: { locale?: Locale }) {
                 <FileText size={34}/>
                 <h3>{copy("resource.readerUnavailable")}</h3>
                 <p>{copy("resource.readerCopy")}</p>
-                <span>{copy("resource.demoNote")}</span>
               </div>
             )}
           </div>
