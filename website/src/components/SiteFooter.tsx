@@ -23,13 +23,13 @@ export function SiteFooter({ locale = "fr" }: { locale?: Locale }) {
             <Link href={`${prefix}/le-parti/organisation`}>{t("header.organs")}</Link>
             <Link href={`${prefix}/nos-elus`}>{t("header.elected")}</Link>
             <Link href={`${prefix}/branches-specialisees`}>{t("header.specializedBranches")}</Link>
-            <Link href={`${prefix}/interfederations/diaspora`}>{t("header.diaspora")}</Link>
-            <Link href={`${prefix}/interfederations/rdc`}>{t("header.drc")}</Link>
+            <Link href={`${prefix}/interfederations/rdc`}>{t("header.interfederations")}</Link>
             <Link href={`${prefix}/ressources`}>{t("header.documentation")}</Link>
             <Link href={`${prefix}/actualites`}>{t("header.news")}</Link>
           </div>
           <div className="footer-column">
             <h3>{t("footer.joinUs")}</h3>
+            <Link href={`${prefix}/donner`}>{t("header.give")}</Link>
             <Link href={`${prefix}/rejoindre`}>{t("header.membership")}</Link>
             <Link href={`${prefix}/contact`}>{t("header.contact")}</Link>
           </div>
