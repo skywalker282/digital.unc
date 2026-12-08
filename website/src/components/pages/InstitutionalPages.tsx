@@ -4,68 +4,52 @@ import { siteUrl } from "@/lib/site";
 import { getMessages } from "@/i18n/messages";
 import type { Locale } from "@/i18n/config";
 import { ResourceLibrary } from "@/components/pages/ResourceLibrary";
+import {
+  getInstitutionalCopy,
+  type InstitutionalCopyKey,
+} from "@/i18n/institutionalCopy";
 
-type InstitutionalCopy = {
-  heading: string;
-  paragraphs: string[];
-  showSiteLink?: boolean;
-};
-
-const institutionalCopyBySlug: Record<string, InstitutionalCopy> = {
+const institutionalContentKeys: Record<
+  string,
+  { heading: InstitutionalCopyKey; paragraphs: InstitutionalCopyKey[]; showSiteLink?: boolean }
+> = {
   "nos-elus": {
-    heading: "Les élus de l’UNC, au service des citoyens.",
-    paragraphs: [
-      "Cette rubrique présentera les représentants élus et leurs responsabilités. Les informations seront publiées après validation par les instances compétentes.",
-    ],
+    heading: "institutional.elus.heading",
+    paragraphs: ["institutional.elus.paragraph1"],
   },
   donner: {
-    heading: "Soutenez l’action de l’UNC.",
-    paragraphs: [
-      "Le paiement en ligne sera disponible prochainement. La page sera connectée à un agrégateur de paiement.",
-    ],
+    heading: "institutional.donner.heading",
+    paragraphs: ["institutional.donner.paragraph1"],
   },
   "projet-de-societe": {
-    heading: "Une ambition nationale, des réponses concrètes.",
-    paragraphs: [
-      "Le projet de société de l’UNC s’appuie sur l’unité nationale, la compétence, le travail productif et la justice sociale.",
-      "Il relie les priorités nationales aux réalités des territoires et place les citoyens au cœur de la réflexion sur l’avenir commun.",
-    ],
+    heading: "institutional.projet.heading",
+    paragraphs: ["institutional.projet.paragraph1", "institutional.projet.paragraph2"],
   },
   "mentions-legales": {
-    heading: "Les informations essentielles sur l’éditeur du site.",
-    paragraphs: [
-      "Éditeur du site : Union pour la Nation Congolaise — Secrétariat général.",
-      "Le domaine affiché est unc.cd. Les coordonnées postales, le directeur de publication et l’hébergeur doivent être confirmés avant la publication définitive des mentions légales.",
-    ],
+    heading: "institutional.mentions.heading",
+    paragraphs: ["institutional.mentions.paragraph1", "institutional.mentions.paragraph2"],
     showSiteLink: true,
   },
   "politique-de-confidentialite": {
-    heading: "La transparence comme principe de confiance.",
+    heading: "institutional.confidentialite.heading",
     paragraphs: [
-      "Les formulaires de contact et d’adhésion ne permettent l’envoi que si une URL de réception est configurée. Sans cette URL, les champs et boutons sont désactivés et aucune information n’est recueillie. Lorsqu’un canal est activé, les informations saisies lui sont transmises pour traiter la demande.",
-      "La recherche utilise un terme dans l’adresse de la page. Évitez d’y saisir des informations personnelles ou confidentielles.",
-      "Les modalités de traitement et de conservation doivent être précisées par le responsable du service de réception avant l’activation des formulaires.",
+      "institutional.confidentialite.paragraph1",
+      "institutional.confidentialite.paragraph2",
+      "institutional.confidentialite.paragraph3",
     ],
   },
   accessibilite: {
-    heading: "Un site pensé pour être accessible à toutes et à tous.",
+    heading: "institutional.accessibilite.heading",
     paragraphs: [
-      "L’accessibilité numérique facilite l’accès aux informations et aux services pour l’ensemble des visiteurs.",
-      "Si vous rencontrez une difficulté d’accès ou de navigation, signalez-la afin que l’équipe puisse en prendre connaissance.",
+      "institutional.accessibilite.paragraph1",
+      "institutional.accessibilite.paragraph2",
     ],
   },
-};
-
-const defaultInstitutionalCopy: InstitutionalCopy = {
-  heading: "Une orientation claire pour l’action publique.",
-  paragraphs: [
-    "L’Union pour la Nation Congolaise rassemble les citoyens autour de la compétence, du travail productif, de la solidarité nationale et du progrès social.",
-    "Les priorités nationales gagnent à être construites dans le dialogue, avec les territoires et au service de chaque Congolais.",
-  ],
 };
 
 export function AgendaPage({ locale = "fr" }: { locale?: Locale }) {
   const t = getMessages(locale);
+  const copy = (key: InstitutionalCopyKey) => getInstitutionalCopy(locale, key);
   const formats = [
     ["01",t("agenda.national"),t("agenda.nationalCopy")],
     ["02",t("agenda.territorial"),t("agenda.territorialCopy")],
@@ -74,11 +58,11 @@ export function AgendaPage({ locale = "fr" }: { locale?: Locale }) {
   return (
     <section className="container agenda-page">
       <div className="agenda-page-intro">
-        <div><span>Agenda institutionnel</span><h2>Se rencontrer.<br/><em>Avancer ensemble.</em></h2></div>
-        <p>Les rendez-vous de l&apos;UNC sont des espaces de dialogue, de mobilisation et de réflexion sur l&apos;avenir du pays. Les dates et lieux sont communiqués après confirmation officielle.</p>
+        <div><span>{copy("agenda.label")}</span><h2>{copy("agenda.titleFirst")}<br/><em>{copy("agenda.titleSecond")}</em></h2></div>
+        <p>{copy("agenda.description")}</p>
         <div className="agenda-page-stamp" aria-hidden="true">RDC</div>
       </div>
-      <div className="agenda-format-heading"><span>Les formats de rencontre</span><p>Un calendrier vérifié sera publié ici dès que les prochaines activités seront confirmées.</p></div>
+      <div className="agenda-format-heading"><span>{copy("agenda.formats")}</span><p>{copy("agenda.calendar")}</p></div>
       <div className="agenda-list">{formats.map(([number,title,description])=>(
         <article key={number}>
           <span className="agenda-event-number">{number}</span>
@@ -90,28 +74,35 @@ export function AgendaPage({ locale = "fr" }: { locale?: Locale }) {
   );
 }
 
-export function ResourcesPage() {
-  return <ResourceLibrary/>;
+export function ResourcesPage({ locale = "fr" }: { locale?: Locale }) {
+  return <ResourceLibrary locale={locale}/>;
 }
 
 export function GenericInstitutionalPage({ slug, prefix, locale = "fr" }: { slug: string[]; prefix: string; locale?: Locale }) {
   const title = slug.at(-1) ?? "";
-  const content = institutionalCopyBySlug[title] ?? defaultInstitutionalCopy;
+  const section = institutionalContentKeys[title];
+  const headingKey = section?.heading ?? "institutional.default.heading";
+  const paragraphKeys = section?.paragraphs ?? [
+    "institutional.default.paragraph1",
+    "institutional.default.paragraph2",
+  ];
+  const heading = getInstitutionalCopy(locale, headingKey);
+  const paragraphs = paragraphKeys.map((key) => getInstitutionalCopy(locale, key));
 
   return (
     <main className="container generic-institutional-page">
       <div className="generic-institutional-heading">
-        <span>Engagement · Responsabilité · Avenir</span>
-        <h2>{content.heading}</h2>
+        <span>{getInstitutionalCopy(locale, "institutional.kicker")}</span>
+        <h2>{heading}</h2>
       </div>
       <div className="generic-institutional-copy">
-        {content.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        {content.showSiteLink && (
+        {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        {section?.showSiteLink && (
           <a className="text-link legal-domain-link" href={siteUrl?.toString() ?? "https://unc.salemcapital.cd"}>
-            Visiter unc.cd <ArrowRight size={16}/>
+            {getInstitutionalCopy(locale, "institutional.visitSite")} <ArrowRight size={16}/>
           </a>
         )}
-        <Link href={`${prefix}/contact`} className="text-link">Contacter l&apos;UNC <ArrowRight size={16}/></Link>
+        <Link href={`${prefix}/contact`} className="text-link">{getInstitutionalCopy(locale, "institutional.contact")} <ArrowRight size={16}/></Link>
       </div>
       <div className="generic-institutional-mark" aria-hidden="true">RDC</div>
     </main>

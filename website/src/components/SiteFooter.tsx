@@ -1,6 +1,7 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
 
@@ -9,49 +10,44 @@ export function SiteFooter({ locale = "fr" }: { locale?: Locale }) {
   const t = getMessages(locale);
   return (
     <footer className="site-footer">
-      <div className="footer-art" aria-hidden="true">
-        <span className="footer-monogram">UNC</span>
-      </div>
       <div className="container footer-top">
         <div className="footer-brand">
-          <Image src="/images/brand/logo.png" alt={t("common.uncOfficialLogo")} width={227} height={222}/>
+          <Image src="/images/brand/logowhite.png" alt={t("common.uncOfficialLogo")} width={227} height={222}/>
           <p>{t("footer.vision")}</p>
           <span>{t("footer.motto")}</span>
         </div>
-        <div>
-          <h3>{t("footer.institution")}</h3>
-          <Link href={`${prefix}/le-parti`}>{t("footer.party")}</Link>
-          <Link href={`${prefix}/le-parti/histoire`}>{t("footer.history")}</Link>
-          <Link href={`${prefix}/le-parti/vision`}>Notre vision</Link>
-          <Link href={`${prefix}/le-parti/projet-de-societe`}>Projet de société</Link>
-          <Link href={`${prefix}/le-parti/direction`}>{t("footer.presidence")}</Link>
+        <div className="footer-column footer-menu">
+          <h3>{t("footer.menu")}</h3>
+          <h4>{t("header.about")}</h4>
+          <Link href={`${prefix}/le-parti/histoire`}>{t("header.history")}</Link>
+          <Link href={`${prefix}/le-parti/direction`}>{t("header.president")}</Link>
           <Link href={`${prefix}/le-parti/secretariat-general`}>{t("header.secretary")}</Link>
           <Link href={`${prefix}/le-parti/organisation`}>{t("header.organs")}</Link>
           <Link href={`${prefix}/nos-elus`}>{t("header.elected")}</Link>
           <Link href={`${prefix}/branches-specialisees`}>{t("header.specializedBranches")}</Link>
-        </div>
-        <div>
-          <h3>{t("footer.commitments")}</h3>
-          <Link href={`${prefix}/nos-actions/jeunesse`}>{t("footer.youth")}</Link>
-          <Link href={`${prefix}/nos-actions/femmes`}>{t("footer.women")}</Link>
-          <Link href={`${prefix}/nos-actions/developpement`}>{t("footer.development")}</Link>
-          <Link href={`${prefix}/structures`}>{t("footer.structures")}</Link>
-          <Link href={`${prefix}/interfederations/rdc`}>{t("header.drc")}</Link>
+          <h4>{t("header.interfederations")}</h4>
           <Link href={`${prefix}/interfederations/diaspora`}>{t("header.diaspora")}</Link>
-        </div>
-        <div className="footer-contact">
-          <h3>{t("footer.documents")}</h3>
-          <Link href={`${prefix}/actualites`}>{t("header.news")}</Link>
+          <Link href={`${prefix}/interfederations/rdc`}>{t("header.drc")}</Link>
           <Link href={`${prefix}/ressources`}>{t("header.documentation")}</Link>
-          <Link href={`${prefix}/actualites/communiques`}>Communiqués</Link>
-          <Link href={`${prefix}/actualites/discours`}>Discours</Link>
-          <Link href={`${prefix}/medias`}>Médias</Link>
-          <Link href={`${prefix}/agenda`}>Agenda</Link>
-          <h3 className="footer-action-heading">{t("footer.action")}</h3>
-          <p>{t("footer.actionCopy")}</p>
-          <div className="footer-cta-group">
-            <Link href={`${prefix}/donner`} className="footer-cta footer-cta-donate">{t("header.give")} <ArrowUpRight size={18}/></Link>
-            <Link href={`${prefix}/rejoindre`} className="footer-cta footer-cta-membership">{t("header.membership")} <ArrowRight size={18}/></Link>
+          <Link href={`${prefix}/actualites`}>{t("header.news")}</Link>
+        </div>
+        <div className="footer-column">
+          <h3>{t("footer.joinUs")}</h3>
+          <Link href={`${prefix}/rejoindre`}>{t("header.membership")}</Link>
+          <Link href={`${prefix}/contact`}>{t("header.contact")}</Link>
+        </div>
+        <div className="footer-column">
+          <h3>{t("footer.followUs")}</h3>
+          <div className="social-row">
+            <a href="https://www.instagram.com/unc_compte_officiel" aria-label={t("footer.instagram")} target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="18" cy="6" r="1" fill="currentColor"/></svg>
+            </a>
+            <a href="https://x.com/uncrdc" aria-label={t("footer.x")} target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 3H22l-7.2 8.2L23 21h-6.2l-4.9-6.1L6.4 21H3.2l7.7-8.7L2.7 3h6.4l4.4 5.8L18.9 3Zm-1.1 16h1.7L8.1 4.9H6.3L17.8 19Z" fill="currentColor"/></svg>
+            </a>
+            <a href="https://www.tiktok.com/@unc_rdcofficiel" aria-label={t("footer.tiktok")} target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 7.2a6.8 6.8 0 0 1-4.1-1.4v8.1a6.1 6.1 0 1 1-5.3-6.1v3.2a2.9 2.9 0 1 0 2.1 2.8V2h3.2c.2 2.3 1.7 4.1 4.1 4.5v3.2Z" fill="currentColor"/></svg>
+            </a>
           </div>
         </div>
       </div>

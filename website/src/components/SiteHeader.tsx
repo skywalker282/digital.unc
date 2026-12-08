@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
 import { localeNames, locales, type Locale } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
@@ -15,12 +15,19 @@ type NavigationGroup =
 export function SiteHeader({ locale = "fr" }: { locale?: Locale }) {
   const t = getMessages(locale);
   const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const prefix = `/${locale}`;
+  const currentPagePath = pathname === prefix
+    ? ""
+    : pathname.startsWith(`${prefix}/`)
+      ? pathname.slice(prefix.length)
+      : pathname;
+  const localeHref = (nextLocale: Locale) => `/${nextLocale}${currentPagePath}`;
   const navGroups: NavigationGroup[] = [
     {
       id: "about",
@@ -44,7 +51,6 @@ export function SiteHeader({ locale = "fr" }: { locale?: Locale }) {
     },
     { label: t("header.documentation"), href: `${prefix}/ressources` },
     { label: t("header.news"), href: `${prefix}/actualites` },
-    { label: t("header.contact"), href: `${prefix}/contact` },
   ];
   const actionLinks = [
     { label: t("header.give"), href: `${prefix}/donner`, className: "header-action header-action-give" },
@@ -74,11 +80,18 @@ export function SiteHeader({ locale = "fr" }: { locale?: Locale }) {
     };
   }, []);
 
+  const handleLocaleChange = (event: ReactMouseEvent<HTMLAnchorElement>, nextLocale: Locale) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    setLanguageOpen(false);
+    setOpen(false);
+    router.push(`${localeHref(nextLocale)}${window.location.search}${window.location.hash}`);
+  };
+
   return (
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="utility-bar">
         <div className="container utility-inner">
-          <span>{t("header.motto")}</span>
           <div className="language-wrap">
             <button className="language-button" onClick={() => setLanguageOpen(!languageOpen)} aria-expanded={languageOpen}>
               {locale.toUpperCase()} <ChevronDown size={13}/>
@@ -86,7 +99,7 @@ export function SiteHeader({ locale = "fr" }: { locale?: Locale }) {
             {languageOpen && (
               <div className="language-menu">
                 {locales.map((item) => (
-                  <Link key={item} href={`/${item}`} onClick={() => setLanguageOpen(false)}>
+                  <Link key={item} href={localeHref(item)} onClick={(event) => handleLocaleChange(event, item)}>
                     <b>{item.toUpperCase()}</b> {localeNames[item]}
                   </Link>
                 ))}
@@ -173,7 +186,11 @@ export function SiteHeader({ locale = "fr" }: { locale?: Locale }) {
             ))}
           </nav>
           <div className="mobile-languages">
-            {locales.map((item) => <Link key={item} href={`/${item}`}>{item.toUpperCase()}</Link>)}
+            {locales.map((item) => (
+              <Link key={item} href={localeHref(item)} onClick={(event) => handleLocaleChange(event, item)}>
+                {item.toUpperCase()}
+              </Link>
+            ))}
           </div>
         </div>
       )}

@@ -32,7 +32,7 @@ export function PageHero({ slug, prefix, locale = "fr" }: { slug: string[]; pref
         <h1>{title}</h1>
         <p className="page-hero-description">{description}</p>
         <div className="page-hero-signature">
-          <span>Compétence</span><i>·</i><span>Solidarité</span><i>·</i><span>Travail</span>
+          <span>{t("home.competence")}</span><i>·</i><span>{t("home.solidarity")}</span><i>·</i><span>{t("home.work")}</span>
         </div>
       </div>
     </section>

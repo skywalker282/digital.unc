@@ -3,15 +3,16 @@
 import { useMemo, useState } from "react";
 import { Mail, MapPin } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { provinces } from "@/data/provinces";
-import { getMessages } from "@/i18n/messages";
-import type { Locale } from "@/i18n/config";
+import { getPoliticalPageTranslations } from "@/i18n/politicalPages";
+import { isLocale, type Locale } from "@/i18n/config";
 
 const representationTypes = [
-  { id: "senators", label: "Sénateurs" },
-  { id: "deputiesNational", label: "Députés nationaux" },
-  { id: "deputiesProvincial", label: "Députées provinciales" },
-  { id: "councillors", label: "Conseillers communaux" },
+  { id: "senators" },
+  { id: "deputiesNational" },
+  { id: "deputiesProvincial" },
+  { id: "councillors" },
 ] as const;
 
 const sampleRepresentationCounts = [
@@ -25,7 +26,7 @@ const sampleRepresentationCounts = [
 ] as const;
 
 export function ElectedOfficialsPage({ locale = "fr" }: { locale?: Locale }) {
-  const t = getMessages(locale);
+  const t = getPoliticalPageTranslations(locale).elected;
   const [selectedType, setSelectedType] = useState<(typeof representationTypes)[number]["id"]>("senators");
   const selectedIndex = representationTypes.findIndex((type) => type.id === selectedType);
   const total = useMemo(
@@ -37,23 +38,23 @@ export function ElectedOfficialsPage({ locale = "fr" }: { locale?: Locale }) {
     <main className="elected-page">
       <section className="elected-hero">
         <div className="container elected-hero-content">
-          <span className="elected-eyebrow">Représentation nationale · RDC</span>
-          <h1>Nos élus,<br/><em>au service du pays.</em></h1>
-          <p>Retrouvez les chiffres de représentation par province, sans données nominatives.</p>
+          <span className="elected-eyebrow">{t.eyebrow}</span>
+          <h1>{t.title}<br/><em>{t.titleEmphasis}</em></h1>
+          <p>{t.intro}</p>
           <span className="elected-hero-mark" aria-hidden="true">26</span>
         </div>
       </section>
       <section className="container elected-dashboard">
-        <div className="elected-demo-note">Chiffres de démonstration · à remplacer par les données officielles</div>
+        <div className="elected-demo-note">{t.demo}</div>
         <div className="elected-summary">
           <div>
-            <span>Catégorie sélectionnée</span>
-            <h2>{representationTypes[selectedIndex].label}</h2>
+            <span>{t.selectedCategory}</span>
+            <h2>{t.types[selectedIndex]}</h2>
           </div>
-          <div className="elected-total"><b>{total}</b><span>sièges indicatifs</span></div>
+          <div className="elected-total"><b>{total}</b><span>{t.seats}</span></div>
         </div>
-        <div className="elected-type-selector" role="group" aria-label="Catégorie de représentation">
-          {representationTypes.map((type) => (
+        <div className="elected-type-selector" role="group" aria-label={t.categoryLabel}>
+          {representationTypes.map((type, index) => (
             <button
               key={type.id}
               type="button"
@@ -61,7 +62,7 @@ export function ElectedOfficialsPage({ locale = "fr" }: { locale?: Locale }) {
               className={selectedType === type.id ? "is-selected" : ""}
               onClick={() => setSelectedType(type.id)}
             >
-              {type.label}
+              {t.types[index]}
             </button>
           ))}
         </div>
@@ -71,7 +72,7 @@ export function ElectedOfficialsPage({ locale = "fr" }: { locale?: Locale }) {
               <span>{String(index + 1).padStart(2, "0")}</span>
               <h3>{province}</h3>
               <b>{sampleRepresentationCounts[index][selectedIndex]}</b>
-              <small>{representationTypes[selectedIndex].label}</small>
+              <small>{t.types[selectedIndex]}</small>
             </article>
           ))}
         </div>
@@ -81,40 +82,44 @@ export function ElectedOfficialsPage({ locale = "fr" }: { locale?: Locale }) {
 }
 
 const specializedBranches = [
-  ["CES", "Cellule d’Études et de Stratégies", "Études, analyse et réflexion stratégique."],
-  ["CONAF", "Comité National des Femmes", "Engagement et représentation des femmes."],
-  ["CNJ", "Comité National des Jeunes", "Participation et initiatives de la jeunesse."],
-  ["CEN", "Centrale Électorale Nationale", "Coordination des activités électorales."],
-  ["CECOP", "Cellule de Communication et de Publication", "Communication et diffusion des publications."],
-  ["CIR", "Cellule d’Implantation et de Recrutement", "Implantation territoriale et accueil des membres."],
-  ["CRS", "Cellule de Relation avec la Société civile", "Dialogue avec les organisations de la société civile."],
-  ["CMP", "Commission de Mobilisation et de Propagande", "Mobilisation et diffusion des idées du parti."],
-  ["EPA", "École du Parti", "Formation politique et transmission des valeurs."],
+  "CES",
+  "CONAF",
+  "CNJ",
+  "CEN",
+  "CECOP",
+  "CIR",
+  "CRS",
+  "CMP",
+  "EPA",
 ] as const;
 
-export function SpecializedBranchesPage() {
+export function SpecializedBranchesPage({ locale }: { locale?: Locale } = {}) {
+  const pathname = usePathname();
+  const pathLocale = pathname.split("/")[1];
+  const activeLocale = locale ?? (isLocale(pathLocale) ? pathLocale : "fr");
+  const t = getPoliticalPageTranslations(activeLocale).branches;
   return (
     <main className="specialized-page">
       <section className="specialized-hero">
         <div className="container specialized-hero-content">
-          <span>Compétences · Engagement · Action</span>
-          <h1>Des branches spécialisées,<br/><em>une force collective.</em></h1>
-          <p>Neuf structures thématiques mobilisent les expertises et les énergies au sein de l’UNC.</p>
+          <span>{t.eyebrow}</span>
+          <h1>{t.title}<br/><em>{t.titleEmphasis}</em></h1>
+          <p>{t.intro}</p>
         </div>
         <div className="specialized-orbit specialized-orbit-one" aria-hidden="true"/>
         <div className="specialized-orbit specialized-orbit-two" aria-hidden="true"/>
       </section>
       <section className="container specialized-grid-section">
         <div className="specialized-grid-heading">
-          <span>Structures nationales</span>
-          <p>Les descriptions résument les missions d’après l’intitulé de chaque structure.</p>
+          <span>{t.sectionTitle}</span>
+          <p>{t.sectionNote}</p>
         </div>
         <div className="specialized-grid">
-          {specializedBranches.map(([acronym, name, description], index) => (
+          {specializedBranches.map((acronym, index) => (
             <article key={acronym}>
               <div className="specialized-card-top"><span>{String(index + 1).padStart(2, "0")}</span><b>{acronym}</b></div>
-              <h2>{name}</h2>
-              <p>{description}</p>
+              <h2>{t.names[index]}</h2>
+              <p>{t.descriptions[index]}</p>
               <div className="specialized-card-mark" aria-hidden="true"><i/><i/><i/></div>
             </article>
           ))}
@@ -138,7 +143,7 @@ export function InterfederationPage({
   region: "rdc" | "diaspora";
   locale?: Locale;
 }) {
-  const t = getMessages(locale);
+  const t = getPoliticalPageTranslations(locale).interfederation;
   const [query, setQuery] = useState("");
   const isDiaspora = region === "diaspora";
   const places = useMemo(
@@ -155,21 +160,21 @@ export function InterfederationPage({
     <main className="interfederation-page">
       <section className="interfederation-hero">
         <div className="container interfederation-hero-content">
-          <span>Réseau territorial de l’UNC</span>
-          <h1>Interfédérations<br/><em>{isDiaspora ? "à travers le monde." : "en République démocratique du Congo."}</em></h1>
-          <p>{isDiaspora ? "Les communautés congolaises à l’étranger, réunies au sein d’un réseau de proximité." : "Les provinces, relais de l’engagement et de l’action sur le territoire national."}</p>
+          <span>{t.eyebrow}</span>
+          <h1>{t.title}<br/><em>{isDiaspora ? t.titleDiaspora : t.titleRdc}</em></h1>
+          <p>{isDiaspora ? t.introDiaspora : t.introRdc}</p>
           <div className="interfederation-switch">
-            <Link href={`/${locale}/interfederations/rdc`} aria-current={!isDiaspora ? "page" : undefined}>Provinces de la RDC</Link>
-            <Link href={`/${locale}/interfederations/diaspora`} aria-current={isDiaspora ? "page" : undefined}>Pays de la diaspora</Link>
+            <Link href={`/${locale}/interfederations/rdc`} aria-current={!isDiaspora ? "page" : undefined}>{t.linkRdc}</Link>
+            <Link href={`/${locale}/interfederations/diaspora`} aria-current={isDiaspora ? "page" : undefined}>{t.linkDiaspora}</Link>
           </div>
-          <div className="interfederation-hero-emblem" aria-hidden="true">{isDiaspora ? "MONDE" : "RDC"}</div>
+          <div className="interfederation-hero-emblem" aria-hidden="true">{isDiaspora ? t.worldLabel : "RDC"}</div>
         </div>
       </section>
       <section className="container interfederation-directory">
         <div className="interfederation-directory-head">
           <div>
-            <span>{isDiaspora ? `${diasporaCountries.length} pays de démonstration` : "26 provinces"}</span>
-            <h2>{isDiaspora ? "Le réseau de la diaspora." : "Une présence dans chaque province."}</h2>
+            <span>{isDiaspora ? t.diasporaCount.replace("{count}", String(diasporaCountries.length)) : t.provinceCount}</span>
+            <h2>{isDiaspora ? t.diasporaHeading : t.provinceHeading}</h2>
           </div>
           <label className="interfederation-search">
             <MapPin size={17}/>
@@ -177,12 +182,12 @@ export function InterfederationPage({
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder={isDiaspora ? "Rechercher un pays" : "Rechercher une province"}
-              aria-label={isDiaspora ? "Rechercher un pays" : "Rechercher une province"}
+              placeholder={isDiaspora ? t.searchCountry : t.searchProvince}
+              aria-label={isDiaspora ? t.searchCountry : t.searchProvince}
             />
           </label>
         </div>
-        <p className="interfederation-demo-note">Données de démonstration · les responsables et coordonnées seront ajoutés après validation.</p>
+        <p className="interfederation-demo-note">{t.demoNote}</p>
         <div className="interfederation-grid">
           {visiblePlaces.map((place, index) => (
             <article key={place.name}>
@@ -191,12 +196,12 @@ export function InterfederationPage({
               <p>{place.city}</p>
               <div className="interfederation-contact">
                 <Mail aria-hidden="true" size={15}/>
-                <span>Coordination à confirmer<br/><small>coordination-{String(index + 1).padStart(2, "0")}@example.org · exemple</small></span>
+                <span>{t.coordination}<br/><small>coordination-{String(index + 1).padStart(2, "0")}@example.org · {t.example}</small></span>
               </div>
               <span className="interfederation-card-orbit" aria-hidden="true"/>
             </article>
           ))}
-          {visiblePlaces.length === 0 && <p className="interfederation-empty">{t("structures.noProvince")}</p>}
+          {visiblePlaces.length === 0 && <p className="interfederation-empty">{t.empty}</p>}
         </div>
       </section>
     </main>

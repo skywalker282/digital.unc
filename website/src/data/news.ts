@@ -22,7 +22,62 @@ export const newsCategories = [
   { slug: "jeunesse", label: "Jeunesse" },
   { slug: "femmes", label: "Femmes" },
   { slug: "cohesion", label: "Cohésion nationale" },
-];
+] as const;
+
+type NewsCategorySlug = (typeof newsCategories)[number]["slug"];
+type NonFrenchLocale = Exclude<Locale, "fr">;
+
+const newsCategoryTranslations: Record<NonFrenchLocale, Record<NewsCategorySlug, string>> = {
+  en: {
+    "vie-publique": "Public life",
+    economie: "Economy",
+    territoires: "Territories",
+    jeunesse: "Youth",
+    femmes: "Women",
+    cohesion: "National cohesion",
+  },
+  ln: {
+    "vie-publique": "Bomoi ya Leta",
+    economie: "Ekonomie",
+    territoires: "Bituka",
+    jeunesse: "Bilenge",
+    femmes: "Basi",
+    cohesion: "Boyokani ya ekolo",
+  },
+  sw: {
+    "vie-publique": "Maisha ya umma",
+    economie: "Uchumi",
+    territoires: "Maeneo",
+    jeunesse: "Vijana",
+    femmes: "Wanawake",
+    cohesion: "Umoja wa kitaifa",
+  },
+  kg: {
+    "vie-publique": "Moyo ya leta",
+    economie: "Ekonomi",
+    territoires: "Bitini",
+    jeunesse: "Bana-bana",
+    femmes: "Bankento",
+    cohesion: "Kimosi ya nsi",
+  },
+  lu: {
+    "vie-publique": "Midimu ya bantu",
+    economie: "Ekonomi",
+    territoires: "Bipango",
+    jeunesse: "Bana-bana",
+    femmes: "Bakaji",
+    cohesion: "Bumue bua ditunga",
+  },
+};
+
+export function getLocalizedNewsCategories(locale: Locale) {
+  if (locale === "fr") return newsCategories;
+  const translations = newsCategoryTranslations[locale];
+  return newsCategories.map((category) => ({
+    ...category,
+    label: translations[category.slug],
+  }));
+}
 
 export const news: NewsArticle[] = [
   {
@@ -257,51 +312,64 @@ export const news: NewsArticle[] = [
 
 import type { Locale } from "@/i18n/config";
 
-const newsTranslations: Partial<Record<Locale, Record<number, Partial<NewsArticle>>>> = {
+type NewsListTranslation = Pick<
+  NewsArticle,
+  "date" | "category" | "title" | "summary" | "readingTime" | "imageAlt"
+>;
+
+const newsTranslations: Record<NonFrenchLocale, Record<number, NewsListTranslation>> = {
   en: {
-    1: { title: "Public dialogue: bringing institutions closer to everyday expectations", summary: "Clear public action begins with listening, clearly established responsibilities and ongoing dialogue with citizens.", category: "Public life" },
-    2: { title: "Entrepreneuring locally: mobilizing talent and resources", summary: "Local initiatives create more value when skills, financing and markets come together.", category: "Economy" },
-    3: { title: "Public policy shaped close to the territories", summary: "Provincial realities require adapted responses developed with communities and aligned with national priorities.", category: "Territories" },
-    4: { title: "Skills and initiative: opening paths for young people", summary: "Access to training, experience and networks can help young people turn ideas into lasting projects.", category: "Youth" },
-    5: { title: "Women’s initiatives: a force for the local economy", summary: "Better connecting women entrepreneurs to skills, financing and markets strengthens communities and economic activity.", category: "Women" },
-    6: { title: "Making Congolese diversity a common strength", summary: "Dialogue between communities and mutual respect are essential foundations for building a shared future.", category: "National cohesion" },
+    1: { date: "28 November 2026", category: "Public life", title: "Public dialogue: bringing institutions closer to everyday expectations", summary: "Clear public action begins with listening, clearly established responsibilities and ongoing dialogue with citizens.", readingTime: "4 min", imageAlt: "Congolese Senate session in Kinshasa" },
+    2: { date: "24 November 2026", category: "Economy", title: "Starting locally: connecting talent and resources", summary: "Local initiatives can create more value when skills, financing and markets come together.", readingTime: "5 min", imageAlt: "Female student at the University of Kinshasa" },
+    3: { date: "19 November 2026", category: "Territories", title: "Public policies designed close to our communities", summary: "Provincial realities call for tailored responses, built with communities and linked to national priorities.", readingTime: "4 min", imageAlt: "Rice fields in the Ruzizi Plain in the Democratic Republic of the Congo" },
+    4: { date: "14 November 2026", category: "Youth", title: "Skills and initiative: opening paths for young people", summary: "Access to training, experience and networks can help young people turn their ideas into lasting projects.", readingTime: "4 min", imageAlt: "Downtown Lubumbashi" },
+    5: { date: "7 November 2026", category: "Women", title: "Women’s initiatives: a force for the local economy", summary: "Better linking women entrepreneurs to skills, financing and markets strengthens communities and economic activity.", readingTime: "5 min", imageAlt: "Congolese voter during the 2023 election" },
+    6: { date: "30 October 2026", category: "National cohesion", title: "Making Congolese diversity a shared strength", summary: "Dialogue between communities and mutual respect are essential foundations for building a shared future.", readingTime: "4 min", imageAlt: "Parliamentary chamber of the Palais du Peuple in Kinshasa" },
   },
   ln: {
-    1: { title: "Masolo ya bato: kokutana na bandako ya Leta", summary: "Misala ya Leta ekomaka polele ntango bato bayokani mpe bakomi na boyokani ya mokolo na mokolo.", category: "Bomoi ya Leta" },
-    2: { title: "Kosala misala ya mabele: kosangisa mayele mpe bima", summary: "Misala ya bituka ekoki kobimisa motuya mingi ntango mayele, mbongo mpe zando ekuti.", category: "Ekonomie" },
-    3: { title: "Mibeko ya Leta oyo etongami pene ya bituka", summary: "Bomoi ya bituka esengaka biyano ndenge ndenge oyo bituka mpe mabaku ya Leta ebongisa.", category: "Bituka" },
-    4: { title: "Mayele mpe bokeli: kofungola nzela mpo na bilenge", summary: "Boyambi ya mateya, bozwi mpe botambi ekoki kosalisa bilenge kobongola makanisi na misala ya solo.", category: "Bilenge" },
-    5: { title: "Misala ya basi: nguya mpo na ekonomi ya mboka", summary: "Kosangisa basi ya misala na mayele, mbongo mpe zando ezali kokolesa lisanga mpe ekonomi.", category: "Basi" },
-    6: { title: "Kosala ekokani ya Kongo nguya ya moke", summary: "Masolo kati na bato mpe boyokani ezali litomba mpo na kosala lobi ya esika moko.", category: "Boyokani ya ekolo" },
+    1: { date: "Mokolo 28 ya sanza ya zomi na mibale 2026", category: "Bomoi ya Leta", title: "Masolo ya bato na bato: kokanga na eteni bandako ya Leta na makambo ya mokolo na mokolo", summary: "Misala ya Leta ekomaka polele ntango yo banda na koyoka, koyebisa misala sembo mpe kosala masolo na bavandi mbala na mbala.", readingTime: "miniti 4", imageAlt: "Lisangisi ya Sénat ya Kongó na Kinshasa" },
+    2: { date: "Mokolo 24 ya sanza ya zomi na mibale 2026", category: "Ekonomie", title: "Kobimisa misala awa: kosangisa mayele na bima", summary: "Baprojet ya mboka ekoki kobimisa motuya mingi soki mayele, mbongo mpe bazando ekuti esika moko.", readingTime: "miniti 5", imageAlt: "Elandi ya kelasi na Université ya Kinshasa" },
+    3: { date: "Mokolo 19 ya sanza ya zomi na mibale 2026", category: "Bituka", title: "Mibeko ya Leta oyo ebongami pene ya bavandi ya bituka", summary: "Bosolo ya ba-province esengaka biyano ya sika, oyo ezalaka elongo na basangani mpe na mabaku ya ekolo.", readingTime: "miniti 4", imageAlt: "Bilanga ya loso na etando ya Ruzizi na Republiki demokratiki ya Kongó" },
+    4: { date: "Mokolo 14 ya sanza ya zomi na mibale 2026", category: "Bilenge", title: "Mayele mpe bokeli: kofungola nzela mpo na bilenge", summary: "Kozwa mateya, bozwi ya mosala mpe basanganisi ekoki kosalisa bilenge kobongola makanisi na bango na baprojɛ ya solo.", readingTime: "miniti 4", imageAlt: "Esika ya kati ya Lubumbashi" },
+    5: { date: "Mokolo 7 ya sanza ya zomi na mibale 2026", category: "Basi", title: "Baprojet ya basi, nguya mpo na ekonomi ya esika", summary: "Kosangisa basi ya misala na mayele, mbongo mpe bazando ezali kokolesa basangani mpe mosala ya ekonomi.", readingTime: "miniti 5", imageAlt: "Moboti ya Kongó na bopɔlɔ ya 2023" },
+    6: { date: "Mokolo 30 ya sanza ya zomi 2026", category: "Boyokani ya ekolo", title: "Kosala bokokani ya Kongó nguya ya biso nyonso", summary: "Masolo kati na basangani mpe kotosa bango na bango ezali mabase ya kotonga molai ya esika moko.", readingTime: "miniti 4", imageAlt: "Ndako ya Parlement na Palais du Peuple na Kinshasa" },
   },
   sw: {
-    1: { title: "Mazungumzo ya umma: kuleta taasisi karibu na mahitaji", summary: "Utendaji wa umma huanza kwa kusikiliza, uwajibikaji ulio wazi na mazungumzo ya mara kwa mara.", category: "Maisha ya umma" },
-    2: { title: "Kujenga biashara hapa: kuunganisha talanta na rasilimali", summary: "Miradi ya ndani huunda thamani zaidi ujuzi, ufadhili na masoko vinapoungana.", category: "Uchumi" },
-    3: { title: "Sera za umma zinazoundwa karibu na maeneo", summary: "Hali za majimbo zinahitaji majibu yanayotokana na jamii na yanayolingana na malengo ya taifa.", category: "Maeneo" },
-    4: { title: "Ujuzi na ubunifu: kufungua njia kwa vijana", summary: "Upatikanaji wa mafunzo, uzoefu na mitandao huwasaidia vijana kubadilisha mawazo kuwa miradi endelevu.", category: "Vijana" },
-    5: { title: "Miradi ya wanawake, nguvu ya uchumi wa eneo", summary: "Kuunganisha wanawake wajasiriamali na ujuzi, ufadhili na masoko huimarisha jamii na uchumi.", category: "Wanawake" },
-    6: { title: "Kutengeneza utofauti wa Kongo kuwa nguvu ya pamoja", summary: "Mazungumzo kati ya jamii na heshima ya kuheshimiana ni msingi wa kujenga siku za usoni.", category: "Umoja wa kitaifa" },
+    1: { date: "28 Novemba 2026", category: "Maisha ya umma", title: "Mazungumzo ya umma: kuleta taasisi karibu na mahitaji ya kila siku", summary: "Utendaji wa umma unafaa unaoanza kwa kusikiliza, uwajibikaji uliofafanuliwa wazi na mazungumzo ya mara kwa mara na wananchi.", readingTime: "dakika 4", imageAlt: "Kikao cha Seneti ya Jamhuri ya Kidemokrasia ya Congo katika Kinshasa" },
+    2: { date: "24 Novemba 2026", category: "Uchumi", title: "Kujenga biashara hapa: kuunganisha talanta na rasilimali", summary: "Miradi ya ndani inaweza kuunda thamani zaidi ujuzi, ufadhili na masoko vinapoungana.", readingTime: "dakika 5", imageAlt: "Mwanafunzi wa kike katika Chuo Kikuu cha Kinshasa" },
+    3: { date: "19 Novemba 2026", category: "Maeneo", title: "Sera za umma zilizoundwa karibu na maeneo ya wananchi", summary: "Hali za mikoa zinahitaji majibu yanayolingana nayo, yaliyoundwa pamoja na jamii na kuunganishwa na malengo ya kitaifa.", readingTime: "dakika 4", imageAlt: "Mashamba ya mpunga katika bonde la Ruzizi katika Jamhuri ya Kidemokrasia ya Kongo" },
+    4: { date: "14 Novemba 2026", category: "Vijana", title: "Ujuzi na ubunifu: kufungua njia kwa vijana", summary: "Upatikanaji wa mafunzo, uzoefu na mitandao unaweza kuwasaidia vijana kugeuza mawazo yao kuwa miradi endelevu.", readingTime: "dakika 4", imageAlt: "Mji wa Lubumbashi katikati ya jiji" },
+    5: { date: "7 Novemba 2026", category: "Wanawake", title: "Miradi ya wanawake, nguvu kwa uchumi wa eneo", summary: "Kuunganisha wanawake wajasiriamali vyema na ujuzi, ufadhili na masoko huimarisha jamii na shughuli za kiuchumi.", readingTime: "dakika 5", imageAlt: "Mpiga kura wa Kikongo wakati wa uchaguzi wa 2023" },
+    6: { date: "30 Oktoba 2026", category: "Umoja wa kitaifa", title: "Kuigeuza utofauti wa Kikongo kuwa nguvu ya pamoja", summary: "Mazungumzo kati ya jamii na heshima ya kuheshimiana ni misingi muhimu ya kujenga mustakabali wa pamoja.", readingTime: "dakika 4", imageAlt: "Ukumbi wa bunge katika Palais du Peuple, Kinshasa" },
   },
   kg: {
-    1: { title: "Masolo ya bantu: kubaka bikonzoni pene ya luzingu", summary: "Bisalu ya nsi kezala polele kana bantu ke wa, bayandi kele na kisalu na luyindulu ya bilumbu.", category: "Moyo ya nsi" },
-    2: { title: "Kusala na kieto: kukanga mayele mpi bima", summary: "Bisalu ya mbanza ketudisa ntalu kana mayele, mbongo mpi zandu kesangana.", category: "Ekonomie" },
-    3: { title: "Minsiku ya nsi yenda pene ya bitini", summary: "Bantalu ya maprovins kesengaka biyano ya kele na bantu mpi bantalu ya nsi.", category: "Bikonzi" },
-    4: { title: "Mayele mpi kisalu: kubula nzila sambu na bana-bana", summary: "Mateya, luzingu mpi bayikila ke sadisa bana-bana kubalula bantina na bisalu ya lutundu.", category: "Bana-bana" },
-    5: { title: "Bisalu ya bankento: ngolo ya ekonomi ya mbanza", summary: "Kukanga bankento ya kisalu na mayele, mbongo mpi zandu ke lekisa luzingu mpi ekonomi.", category: "Bankento" },
-    6: { title: "Kubalula luzola ya Kongo na ngolo ya kimosi", summary: "Masolo ya bikunda mpi kizitu kele litini ya kutunga luyindu ya kimosi.", category: "Kimosi ya nsi" },
+    1: { date: "28 Novembre 2026", category: "Moyo ya leta", title: "Masolo ya bantu: kubaka bikonzoni pene ya makambu ya kilumbu-kilumbu", summary: "Bisalu ya nsi ke monikaka polele kana bantu ke wa, kisalu kele na mayindu ya polele mpi masolo ke landaka na bantu.", readingTime: "miniti 4", imageAlt: "Mbungana ya Sénat ya Kongo na Kinsasa" },
+    2: { date: "24 Novembre 2026", category: "Ekonomi", title: "Kusala awa: kusangisa mayele mpi bimvwama", summary: "Bisalu ya mbanza kele na lulendo ya kutudisa ntalu mingi kana mayele, mbongo mpi bazandu ke basangana.", readingTime: "miniti 5", imageAlt: "Mwana-nkento ya kelasi na Université ya Kinsasa" },
+    3: { date: "19 Novembre 2026", category: "Bitini", title: "Minsiku ya nsi yenda pene ya bavandi ya bitini", summary: "Bikalulu ya maprovins ke lombaka biyano ya bunkaka, kutongama na bantu mpi kukangama na bantalu ya nsi.", readingTime: "miniti 4", imageAlt: "Bilanga ya loso na luzingu ya Ruzizi na République démocratique du Congo" },
+    4: { date: "14 Novembre 2026", category: "Bana-bana", title: "Mayele mpi kisalu: kubula nzila sambu na bana-bana", summary: "Kuzola mateya, luzingu mpi bayikila ke sadisa bana-bana kubalula bantina na bisalu ya lutundu.", readingTime: "miniti 4", imageAlt: "Kati ya mbanza ya Lubumbashi" },
+    5: { date: "7 Novembre 2026", category: "Bankento", title: "Bisalu ya bankento, ngolo ya ekonomi ya bitini", summary: "Kubaka bankento ya bisalu na mayele, mbongo mpi bazandu ke kindisa luzingu mpi kisalu ya ekonomi.", readingTime: "miniti 5", imageAlt: "Muntu ya nkento ya Kongo na bopɔlɔ ya 2023" },
+    6: { date: "30 Okto 2026", category: "Kimosi ya nsi", title: "Kubalula luzindama ya Kongo na ngolo ya kimosi", summary: "Masolo kati ya bikunda mpi kima ya bantu na bantu kele mamve ya lutumu ya kutunga luyindu ya kimosi.", readingTime: "miniti 4", imageAlt: "Nzo ya Parlement na Palais du Peuple na Kinsasa" },
   },
   lu: {
-    1: { title: "Tudisulu: kumanya bulombodi ne butekete", summary: "Midimu ya ditunga idi ilongolola patupu pa kumvua ne kuela malomba.", category: "Bikuabishilu" },
-    2: { title: "Kudimuka muaba: kusangisha mayele ne bintu", summary: "Midimu ya muaba idi ifundisha bintu bikole pa mayele, biuma ne bisalu bilunda.", category: "Ekonomi" },
-    3: { title: "Malombola adi apa pene ne bipango", summary: "Bikadilu bia bitupa bidi bisomba ne dikumbaja dia bantu ne malombola a ditunga.", category: "Bipango" },
-    4: { title: "Mayele ne dikeba: kuumbula njila bua bansongalume", summary: "Mulongeshi, matekenene ne malunda adi alonda bansongalume ku midimu ya bushuwa.", category: "Bansongalume" },
-    5: { title: "Midimu ya bakaji: bukole bua ekonomi ya muaba", summary: "Kulunda bakaji ne mayele, biuma ne bisalu bidi bikolesha bikondo ne ekonomi.", category: "Bakaji" },
-    6: { title: "Kukudimuna dipadika dia Kongo ku bukole bua bonso", summary: "Masungula pankatshi pa bikondo ne bunzemba bidi bikolesha matuku atshia.", category: "Bunzemba bua ditunga" },
+    1: { date: "28 Kasumbu 2026", category: "Midimu ya bantu", title: "Diyukila dia bantu: kusendela bibidilu ku makumbi a dituku ne dituku", summary: "Mudimu wa ditunga udi ulenga patupu pandi utangila diumvuija, butontome bwa midimu bujidika ne diyukila dia dikema ne bafidi ba ditunga.", readingTime: "miniti 4", imageAlt: "Tshisangilu tshia Sénat wa Kongu mu Kinshasa" },
+    2: { date: "24 Kasumbu 2026", category: "Ekonomi", title: "Kuenza mudimu muaba eu: kusangisha mayele ne bintu", summary: "Midimu ya muaba idi mua kufila bintu bia bungi patu mayele, biuma ne bisalu bisangila.", readingTime: "miniti 5", imageAlt: "Mukaji wa kalasa ku Université wa Kinshasa" },
+    3: { date: "19 Kasumbu 2026", category: "Bipango", title: "Malongolodi a ditunga adisambila pabuipi ne bipango", summary: "Bikadilu bia bimue bipango bidi bisangila ne bipeta biapangila, bitungula ne bikondo bia bantu ne bisangisha ne malu a ditunga.", readingTime: "miniti 4", imageAlt: "Bimenga bia lose mu mpala wa Ruzizi mu République démocratique du Congo" },
+    4: { date: "14 Kasumbu 2026", category: "Bana-bana", title: "Mayele ne dikeba: kuumbula njila kudi bansonga", summary: "Kudiola kulongesha, bidimu ne malunda kudi mua kuambuluisha bansonga ku balulula nanganji wabu mu midimu ya bushuwa.", readingTime: "miniti 4", imageAlt: "Muenji wa Lubumbashi" },
+    5: { date: "7 Kasumbu 2026", category: "Bakaji", title: "Midimu ya bakaji, bukole bua ekonomi ya muaba", summary: "Kulunda bakaji badi balambula mudimu bimpe ne mayele, biuma ne bisalu bidi bikolesha bikondo ne mudimu wa ekonomi.", readingTime: "miniti 5", imageAlt: "Muenji wa Kongu mu dibo dia 2023" },
+    6: { date: "30 Tshimungu 2026", category: "Bumue bua ditunga", title: "Kuenza bungi bua bena Kongu bukole bua bonso", summary: "Diyukila pankatshi pa bikondo ne buneme bua mukuabu kudi ntuadilu wa kutunga matuku a buena.", readingTime: "miniti 4", imageAlt: "Nzubu wa Parlement mu Palais du Peuple mu Kinshasa" },
   },
 };
 
 export function getLocalizedNews(locale: Locale): NewsArticle[] {
+  if (locale === "fr") return news;
   const translations = newsTranslations[locale];
-  if (!translations) return news;
   return news.map((item) => ({ ...item, ...translations[item.id] }));
+}
+
+for (const locale of Object.keys(newsTranslations) as NonFrenchLocale[]) {
+  for (const article of news) {
+    if (!newsTranslations[locale][article.id]) {
+      throw new Error(`Missing ${locale} news list translation for article ${article.id}`);
+    }
+  }
 }

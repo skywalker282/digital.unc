@@ -1,4 +1,6 @@
-export const pageTitles: Record<string, string> = {
+import { locales, type Locale } from "@/i18n/config";
+
+export const pageTitles = {
   "le-parti": "Le Parti",
   "nos-elus": "Nos élus",
   "branches-specialisees": "Branches spécialisées",
@@ -27,9 +29,11 @@ export const pageTitles: Record<string, string> = {
   "mentions-legales": "Mentions légales",
   "politique-de-confidentialite": "Politique de confidentialité",
   accessibilite: "Accessibilité",
-};
+} as const;
 
-export const pageDescriptions: Record<string, string> = {
+type PageTitleKey = keyof typeof pageTitles;
+
+export const pageDescriptions = {
   "le-parti": "Découvrez l’histoire, la vision, la direction et l’organisation de l’Union pour la Nation Congolaise.",
   "nos-elus": "Découvrez les élus de l’Union pour la Nation Congolaise.",
   "branches-specialisees": "Découvrez les branches spécialisées de l’Union pour la Nation Congolaise.",
@@ -58,77 +62,253 @@ export const pageDescriptions: Record<string, string> = {
   "mentions-legales": "Mentions légales du site de l’Union pour la Nation Congolaise.",
   "politique-de-confidentialite": "Informations sur la confidentialité et l’utilisation des données sur le site de l’UNC.",
   accessibilite: "Informations sur l’accessibilité du site de l’Union pour la Nation Congolaise.",
-};
+} as const;
 
-import type { Locale } from "@/i18n/config";
+type PageDescriptionRoute = keyof typeof pageDescriptions;
 
-const navTranslations: Partial<Record<Locale, Record<string, { title?: string; description?: string }>>> = {
+const pageTitleTranslations = {
+  fr: pageTitles,
   en: {
-    "le-parti": { title: "The Party", description: "Discover the history, vision, leadership and organization of the Union for the Congolese Nation." },
-    histoire: { title: "Our history" },
-    vision: { title: "Our vision" },
-    "projet-de-societe": { title: "Society project" },
-    direction: { title: "National presidency" },
-    organisation: { title: "Organization" },
-    jeunesse: { title: "Youth and entrepreneurship" },
-    femmes: { title: "Women, builders of the homeland" },
-    developpement: { title: "Social and economic development" },
-    actualites: { title: "News" },
-    communiques: { title: "Press releases" },
-    discours: { title: "Speeches" },
-    structures: { title: "Structures" },
-    medias: { title: "Media" },
-    agenda: { title: "Agenda" },
-    ressources: { title: "Resources" },
-    rejoindre: { title: "Join UNC" },
-    contact: { title: "Contact" },
-    recherche: { title: "Search" },
-    "mentions-legales": { title: "Legal notice" },
-    "politique-de-confidentialite": { title: "Privacy policy" },
-    accessibilite: { title: "Accessibility" },
+    "le-parti": "The Party", "nos-elus": "Our elected officials", "branches-specialisees": "Specialized branches",
+    histoire: "Our history", vision: "Our vision", "projet-de-societe": "Society project",
+    direction: "National presidency", "secretariat-general": "Secretary-General", organisation: "Bodies",
+    diaspora: "Diaspora inter-federations", rdc: "DRC inter-federations",
+    jeunesse: "Youth and entrepreneurship", femmes: "Women, builders of the homeland",
+    developpement: "Social and economic development", actualites: "News", communiques: "Press releases",
+    discours: "Speeches", structures: "Structures", medias: "Media", agenda: "Agenda",
+    ressources: "Resources", donner: "Make a donation", rejoindre: "Join UNC", contact: "Contact",
+    recherche: "Search", "mentions-legales": "Legal notice", "politique-de-confidentialite": "Privacy policy",
+    accessibilite: "Accessibility",
   },
   ln: {
-    "le-parti": { title: "Parti", description: "Tala historie, emoniseli, boyangeli mpe organisation ya Union pour la Nation Congolaise." },
-    histoire: { title: "Historie na biso" }, vision: { title: "Emoniseli na biso" },
-    direction: { title: "Présidence nationale" }, organisation: { title: "Organisation" },
-    jeunesse: { title: "Bilenge" }, femmes: { title: "Basi" }, developpement: { title: "Bokoli" },
-    actualites: { title: "Nsango" }, structures: { title: "Biloko ya organisation" },
-    medias: { title: "Média" }, agenda: { title: "Agenda" }, ressources: { title: "Mikanda" },
-    rejoindre: { title: "Koyangana na UNC" }, contact: { title: "Kontaka" }, recherche: { title: "Boluki" },
+    "le-parti": "Ekólo", "nos-elus": "Bayangeli na biso", "branches-specialisees": "Biteni ya sipesiale",
+    histoire: "Historie na biso", vision: "Emoniseli na biso", "projet-de-societe": "Prozé ya lisangá",
+    direction: "Présidence nationale", "secretariat-general": "Sekretariat général", organisation: "Bilengé ya boyangeli",
+    diaspora: "Bafederation ya diaspora", rdc: "Bafederation ya RDC", jeunesse: "Bilenge mpe boyangeli ya mikanda",
+    femmes: "Basi, batongi ya mboka", developpement: "Bokoli ya lisangá mpe ya ekonomi",
+    actualites: "Nsango", communiques: "Bayebisi", discours: "Maloba", structures: "Bilinga",
+    medias: "Ba média", agenda: "Manaka", ressources: "Biloko ya misolo", donner: "Pesa lisungi",
+    rejoindre: "Koyanganela UNC", contact: "Kotinda sango", recherche: "Boluki",
+    "mentions-legales": "Maloba ya mibeko", "politique-de-confidentialite": "Politiki ya bokengi ya bansango",
+    accessibilite: "Bozabi ya esika",
   },
   sw: {
-    "le-parti": { title: "Chama", description: "Gundua historia, maono, uongozi na muundo wa Umoja wa Taifa la Congo." },
-    histoire: { title: "Historia yetu" }, vision: { title: "Maono yetu" },
-    direction: { title: "Urais wa kitaifa" }, organisation: { title: "Muundo" },
-    jeunesse: { title: "Vijana" }, femmes: { title: "Wanawake" }, developpement: { title: "Maendeleo" },
-    actualites: { title: "Habari" }, structures: { title: "Miundo" },
-    medias: { title: "Vyombo vya habari" }, agenda: { title: "Ajenda" }, ressources: { title: "Nyaraka" },
-    rejoindre: { title: "Jiunge na UNC" }, contact: { title: "Wasiliana" }, recherche: { title: "Tafuta" },
+    "le-parti": "Chama", "nos-elus": "Wawakilishi wetu waliochaguliwa", "branches-specialisees": "Matawi maalum",
+    histoire: "Historia yetu", vision: "Maono yetu", "projet-de-societe": "Mradi wa jamii",
+    direction: "Urais wa kitaifa", "secretariat-general": "Katibu mkuu", organisation: "Vyombo",
+    diaspora: "Shirikisho kati za diaspora", rdc: "Shirikisho kati za DRC", jeunesse: "Vijana na ujasilimali",
+    femmes: "Wanawake, wajenzi wa taifa", developpement: "Maendeleo ya kijamii na kiuchumi",
+    actualites: "Habari", communiques: "Matangazo", discours: "Hotuba", structures: "Miundo",
+    medias: "Vyombo vya habari", agenda: "Ajenda", ressources: "Rasilimali", donner: "Changia",
+    rejoindre: "Jiunge na UNC", contact: "Mawasiliano", recherche: "Tafuta",
+    "mentions-legales": "Taarifa za kisheria", "politique-de-confidentialite": "Sera ya faragha",
+    accessibilite: "Upatikanaji",
   },
   kg: {
-    "le-parti": { title: "Pati", description: "Monisa makala, diongi, bulanda mpi kimvuka ya Union pour la Nation Congolaise." },
-    histoire: { title: "Makala na beto" }, vision: { title: "Diongi na beto" },
-    direction: { title: "Balinga ya nsi" }, organisation: { title: "Kimvuka" },
-    jeunesse: { title: "Bana-bana" }, femmes: { title: "Bankento" }, developpement: { title: "Lutundu" },
-    actualites: { title: "Nsangu" }, structures: { title: "Bimane" }, medias: { title: "Média" },
-    agenda: { title: "Agenda" }, ressources: { title: "Mikanda" }, rejoindre: { title: "Vukisa na UNC" },
-    contact: { title: "Kwenda" }, recherche: { title: "Sosa" },
+    "le-parti": "Pati", "nos-elus": "Batu beto bame vewa", "branches-specialisees": "Bisalu ya sipesiale",
+    histoire: "Makala na beto", vision: "Diongi na beto", "projet-de-societe": "Mafumbaka ya kimvuka",
+    direction: "Bulongi ya nsi", "secretariat-general": "Sekretariat ya nene", organisation: "Biyuma",
+    diaspora: "Bafederation ya diaspora", rdc: "Bafederation ya RDC", jeunesse: "Bana ya bilumbu mpe kutanga",
+    femmes: "Bankento, batungi ya nsi", developpement: "Lutundu ya kimvuka mpe ya mbongo",
+    actualites: "Nsangu", communiques: "Bibatuka", discours: "Malongi", structures: "Bimane",
+    medias: "Médias", agenda: "Progrema", ressources: "Mikanda", donner: "Pesa lusadisu",
+    rejoindre: "Vukisa na UNC", contact: "Kubikwama", recherche: "Sosa",
+    "mentions-legales": "Malongi ya lufaku", "politique-de-confidentialite": "Nsiku ya luvandulu",
+    accessibilite: "Kulandila",
   },
   lu: {
-    "le-parti": { title: "Ditunga", description: "Tangila historia, dikenga, bulombodi ne bulongolodi bua Union pour la Nation Congolaise." },
-    histoire: { title: "Historia yetu" }, vision: { title: "Dikenga dietu" },
-    direction: { title: "Bu Prezidant" }, organisation: { title: "Bulongolodi" },
-    jeunesse: { title: "Bansongalume" }, femmes: { title: "Bakaji" }, developpement: { title: "Dikolesha" },
-    actualites: { title: "Makani" }, structures: { title: "Bikondo" }, medias: { title: "Media" },
-    agenda: { title: "Agenda" }, ressources: { title: "Ma-diploma" }, rejoindre: { title: "Dijadika ne UNC" },
-    contact: { title: "Kontak" }, recherche: { title: "Tshinka" },
+    "le-parti": "Tshitupa", "nos-elus": "Badi batudi basungula", "branches-specialisees": "Mishindu ya pa buayi",
+    histoire: "Historia yetu", vision: "Dikenga dietu", "projet-de-societe": "Proje ya tshisumbu",
+    direction: "Bulongolodi bua pa buloba", "secretariat-general": "Sekretele wa pankatshi", organisation: "Bikondo",
+    diaspora: "Bafederesoni ya diaspora", rdc: "Bafederesoni ya RDC", jeunesse: "Bansongalume ne dikonkonona",
+    femmes: "Bakaji, batungi ba ditunga", developpement: "Dikolesha dia tshisumbu ne dia bima",
+    actualites: "Makani", communiques: "Mayisha", discours: "Mayiisha", structures: "Bikondo",
+    medias: "Media", agenda: "Progreme", ressources: "Mikanda", donner: "Kupesha lusadisu",
+    rejoindre: "Dijadika ne UNC", contact: "Kontak", recherche: "Tshinka",
+    "mentions-legales": "Mayisha a mikenji", "politique-de-confidentialite": "Mikenji ya dibumbulu",
+    accessibilite: "Bukuatshishi",
   },
-};
+} satisfies Record<Locale, Record<PageTitleKey, string>>;
+
+type PageDescriptionTranslations = Record<Locale, Record<PageDescriptionRoute, string>>;
+
+const pageDescriptionTranslations = {
+  fr: pageDescriptions,
+  en: {
+    "le-parti": "Discover the history, vision, leadership and organisation of the Union for the Congolese Nation.",
+    "nos-elus": "Discover the elected representatives of the Union for the Congolese Nation.",
+    "branches-specialisees": "Discover the specialized branches of the Union for the Congolese Nation.",
+    "le-parti/histoire": "Historical landmarks and documented stages in the journey of the Union for the Congolese Nation.",
+    "le-parti/vision": "The principles and directions guiding UNC toward a united, competent and supportive Republic.",
+    "le-parti/projet-de-societe": "The social priorities promoted by the Union for the Congolese Nation.",
+    "le-parti/direction": "The public career and priorities of National President Vital Kamerhe.",
+    "le-parti/secretariat-general": "The public career and responsibilities of Secretary-General Billy Kambale.",
+    "le-parti/organisation": "Presentation of the six national bodies of the Union for the Congolese Nation.",
+    "interfederations/rdc": "Demonstration directory of UNC inter-federations in the provinces of the DRC.",
+    "interfederations/diaspora": "Demonstration directory of UNC inter-federations in the diaspora.",
+    "nos-actions/jeunesse": "UNC commitments to developing young people's skills, initiative and participation.",
+    "nos-actions/femmes": "UNC commitments to women's participation and opportunities.",
+    "nos-actions/developpement": "UNC directions for a productive economy and development rooted in the territories.",
+    actualites: "Demonstration editorial articles about public life, territories and civic commitments.",
+    "actualites/communiques": "Formats and reference points for publishing UNC institutional press releases.",
+    "actualites/discours": "Formats and documentary references for speeches by the Union for the Congolese Nation.",
+    structures: "Discover UNC structures and territorial organisation across the Democratic Republic of the Congo.",
+    medias: "Illustrative photographs and editorial content about UNC themes and commitments.",
+    agenda: "Union for the Congolese Nation meeting formats; dates are published after official confirmation.",
+    ressources: "Documentary references and types of institutional resources from the Union for the Congolese Nation.",
+    donner: "The Union for the Congolese Nation online donation page.",
+    rejoindre: "Discover how to take part in the civic engagement of the Union for the Congolese Nation.",
+    contact: "Contact the Union for the Congolese Nation.",
+    recherche: "Search for information on the Union for the Congolese Nation website.",
+    "mentions-legales": "Legal notices for the Union for the Congolese Nation website.",
+    "politique-de-confidentialite": "Information on privacy and data use on the UNC website.",
+    accessibilite: "Information on the accessibility of the Union for the Congolese Nation website.",
+  },
+  ln: {
+    "le-parti": "Tala histoire, emoniseli, boyangeli mpe organisation ya Union pour la Nation Congolaise.",
+    "nos-elus": "Tala bayangeli oyo babongisami ya Union pour la Nation Congolaise.",
+    "branches-specialisees": "Tala biteni ya sipesiale ya Union pour la Nation Congolaise.",
+    "le-parti/histoire": "Ba repère ya histoire mpe makambo ya dokumené na nzela ya Union pour la Nation Congolaise.",
+    "le-parti/vision": "Mibeko mpe mabongisi ya UNC mpo na Republiki ya bomoko, ya mayele mpe ya lisungi.",
+    "le-parti/projet-de-societe": "Makanisi ya lisangá oyo Union pour la Nation Congolaise ezali kotia.",
+    "le-parti/direction": "Nzela ya mosala ya bosembo mpe mabongisi ya Presidente national Vital Kamerhe.",
+    "le-parti/secretariat-general": "Nzela ya mosala mpe mikumba ya Secrétaire général Billy Kambale.",
+    "le-parti/organisation": "Boyebisi ya ba organes motoba ya Union pour la Nation Congolaise.",
+    "interfederations/rdc": "Annuaire ya exemple ya bafederation ya UNC na bamboka ya RDC.",
+    "interfederations/diaspora": "Annuaire ya exemple ya bafederation ya UNC na diaspora.",
+    "nos-actions/jeunesse": "Milaka ya UNC mpo na mayele, bokeli mpe boyanoli ya bilenge.",
+    "nos-actions/femmes": "Milaka ya UNC mpo na boyanoli mpe mabaku ya basi.",
+    "nos-actions/developpement": "Mabongisi ya UNC mpo na ekonomi ya mosala mpe bokoli na bitumba.",
+    actualites: "Ba article ya exemple na tina na bomoi ya lisanga, bamboka mpe milaka ya bavoti.",
+    "actualites/communiques": "Bafomɛ mpe batandisi mpo na kobimisa bayebisi ya UNC.",
+    "actualites/discours": "Bafomɛ mpe ba repère ya dokimen na nzela ya maloba ya Union pour la Nation Congolaise.",
+    structures: "Tala ba structure mpe organisation ya mokili ya UNC na Republiki démocratique du Congo.",
+    medias: "Bapicture ya exemple mpe ba contenu ya media na tina na makambo ya UNC.",
+    agenda: "Bafomɛ ya bokutani ya Union pour la Nation Congolaise; mikolo ezali kobima nsima ya bondimi ya bokonzi.",
+    ressources: "Ba repère ya mikanda mpe mitindo ya biloko ya institution ya Union pour la Nation Congolaise.",
+    donner: "Lokasa ya kopesa mbongo na internet ya Union pour la Nation Congolaise.",
+    rejoindre: "Tala ndenge ya kosangana na boyangeli ya bayangami ya Union pour la Nation Congolaise.",
+    contact: "Tinda sango epai ya Union pour la Nation Congolaise.",
+    recherche: "Luka sango na site ya Union pour la Nation Congolaise.",
+    "mentions-legales": "Maloba ya mibeko ya site ya Union pour la Nation Congolaise.",
+    "politique-de-confidentialite": "Sango na tina na bokengi mpe bosaleli ya données na site ya UNC.",
+    accessibilite: "Sango na tina na bozwi ya site ya Union pour la Nation Congolaise.",
+  },
+  sw: {
+    "le-parti": "Gundua historia, maono, uongozi na muundo wa Umoja wa Taifa la Congo.",
+    "nos-elus": "Gundua wawakilishi waliochaguliwa wa Umoja wa Taifa la Congo.",
+    "branches-specialisees": "Gundua matawi maalum ya Umoja wa Taifa la Congo.",
+    "le-parti/histoire": "Alama za kihistoria na hatua zilizothibitishwa katika safari ya Umoja wa Taifa la Congo.",
+    "le-parti/vision": "Kanuni na mwelekeo wa UNC kuelekea Jamhuri yenye umoja, uwezo na mshikamano.",
+    "le-parti/projet-de-societe": "Vipaumbele vya jamii vinavyotangazwa na Umoja wa Taifa la Congo.",
+    "le-parti/direction": "Safari ya umma na mwelekeo wa Rais wa Kitaifa Vital Kamerhe.",
+    "le-parti/secretariat-general": "Safari ya umma na majukumu ya Katibu Mkuu Billy Kambale.",
+    "le-parti/organisation": "Uwasilishaji wa vyombo sita vya kitaifa vya Umoja wa Taifa la Congo.",
+    "interfederations/rdc": "Orodha ya maonyesho ya shirikisho kati za UNC katika majimbo ya DRC.",
+    "interfederations/diaspora": "Orodha ya maonyesho ya shirikisho kati za UNC katika diaspora.",
+    "nos-actions/jeunesse": "Ahadi za UNC katika kujenga ujuzi, ubunifu na ushiriki wa vijana.",
+    "nos-actions/femmes": "Ahadi za UNC katika ushiriki na fursa za wanawake.",
+    "nos-actions/developpement": "Mwelekeo wa UNC kwa uchumi wenye uzalishaji na maendeleo yanayotokana na maeneo.",
+    actualites: "Makala ya maonyesho kuhusu maisha ya umma, maeneo na ahadi za kiraia.",
+    "actualites/communiques": "Muundo na marejeleo ya uchapishaji wa matangazo rasmi ya UNC.",
+    "actualites/discours": "Muundo na marejeleo ya maandishi ya hotuba za Umoja wa Taifa la Congo.",
+    structures: "Gundua miundo na mpangilio wa wilaya wa UNC katika Jamhuri ya Kidemokrasia ya Congo.",
+    medias: "Picha za vielelezo na maudhui ya uhariri kuhusu mada na ahadi za UNC.",
+    agenda: "Miundo ya mikutano ya Umoja wa Taifa la Congo; tarehe zinatangazwa baada ya uthibitisho rasmi.",
+    ressources: "Marejeleo ya nyaraka na aina za rasilimali za kitaasisi za Umoja wa Taifa la Congo.",
+    donner: "Ukura wa mchango wa mtandaoni wa Umoja wa Taifa la Congo.",
+    rejoindre: "Gundua jinsi ya kushiriki katika ahadi za kiraia za Umoja wa Taifa la Congo.",
+    contact: "Wasiliana na Umoja wa Taifa la Congo.",
+    recherche: "Tafuta habari kwenye tovuti ya Umoja wa Taifa la Congo.",
+    "mentions-legales": "Taaarifa za kisheria za tovuti ya Umoja wa Taifa la Congo.",
+    "politique-de-confidentialite": "Maelezo kuhusu faragha na matumizi ya data kwenye tovuti ya UNC.",
+    accessibilite: "Maelezo kuhusu upatikanaji wa tovuti ya Umoja wa Taifa la Congo.",
+  },
+  kg: {
+    "le-parti": "Monisa makala, diongi, bulanda mpi kimvuka ya Union pour la Nation Congolaise.",
+    "nos-elus": "Monisa batu bayidikama ya Union pour la Nation Congolaise.",
+    "branches-specialisees": "Monisa bisalu ya sipesiale ya Union pour la Nation Congolaise.",
+    "le-parti/histoire": "Ba ndinga ya makala mpi bitama ya masonga ya nzila ya Union pour la Nation Congolaise.",
+    "le-parti/vision": "Minsiku mpi mayindu ya UNC na ntinu ya dimosi, mayele mpi lusadisu.",
+    "le-parti/projet-de-societe": "Mafumbaka ya kimvuka ya Union pour la Nation Congolaise.",
+    "le-parti/direction": "Nzila ya kisalu mpi mayindu ya Pwezidant ya nsi Vital Kamerhe.",
+    "le-parti/secretariat-general": "Nzila ya kisalu mpi mikumba ya Sekretalat ya nene Billy Kambale.",
+    "le-parti/organisation": "Kulanda biyuma nsambwadi ya nsi ya Union pour la Nation Congolaise.",
+    "interfederations/rdc": "Mukanda ya kimfumbulu ya bafederation ya UNC na mabundu ya RDC.",
+    "interfederations/diaspora": "Mukanda ya kimfumbulu ya bafederation ya UNC na diaspora.",
+    "nos-actions/jeunesse": "Mikumu ya UNC mu mayele, kisalu mpi kusala ya bana ya bilumbu.",
+    "nos-actions/femmes": "Mikumu ya UNC mu kusala mpi mabaku ya bankento.",
+    "nos-actions/developpement": "Mayindu ya UNC mu ekonomi ya kisalu mpi lutundu na mabundu.",
+    actualites: "Ba makanda ya kimfumbulu na tina ya luzingu ya nsi, mabundu mpi mikumu ya batu.",
+    "actualites/communiques": "Bafomɛ mpi bilando ya kutula bibatuka ya UNC.",
+    "actualites/discours": "Bafomɛ mpi bilando ya mikanda ya malongi ya Union pour la Nation Congolaise.",
+    structures: "Monisa biyuma mpi kimvuka ya UNC na Repubilika ya Kongo Demokratika.",
+    medias: "Bifwanisi ya kimfumbulu mpi makanda na tina ya ntoma mpi mikumu ya UNC.",
+    agenda: "Bafomɛ ya lukutakanu ya Union pour la Nation Congolaise; bilumbu kele na kubasikisa na nima ya kibindamisi.",
+    ressources: "Bilandi ya mikanda mpi mitindu ya mikanda ya kimvuka ya Union pour la Nation Congolaise.",
+    donner: "Lutiti ya kupesa lusadisu na internet ya Union pour la Nation Congolaise.",
+    rejoindre: "Monisa nima ya kutula na kisalu ya batu ya Union pour la Nation Congolaise.",
+    contact: "Kubikwama na Union pour la Nation Congolaise.",
+    recherche: "Sosa makanda na site ya Union pour la Nation Congolaise.",
+    "mentions-legales": "Malongi ya lufaku ya site ya Union pour la Nation Congolaise.",
+    "politique-de-confidentialite": "Makanda na tina ya luvandulu mpi kusadila dados na site ya UNC.",
+    accessibilite: "Makanda na tina ya kulandila site ya Union pour la Nation Congolaise.",
+  },
+  lu: {
+    "le-parti": "Tangila historia, dikenga, bulongolodi ne bulongolodi bua Union pour la Nation Congolaise.",
+    "nos-elus": "Tangila badi batudi basungula ba Union pour la Nation Congolaise.",
+    "branches-specialisees": "Tangila mishindu ya pa buayi ya Union pour la Nation Congolaise.",
+    "le-parti/histoire": "Malu a ku bianza ne mikuata ya mifunda mu njila wa Union pour la Nation Congolaise.",
+    "le-parti/vision": "Makima ne malu a UNC bua ditunga dia bumue, dia meji ne dia dinanga.",
+    "le-parti/projet-de-societe": "Malu a tshisumbu adi Union pour la Nation Congolaise imanyisha.",
+    "le-parti/direction": "Njila ya mudimu ne malu a Pwezidant wa ditunga Vital Kamerhe.",
+    "le-parti/secretariat-general": "Njila ya mudimu ne buenzelu bua Sekretele wa pankatshi Billy Kambale.",
+    "le-parti/organisation": "Dijadika dia bikondo bisambombo bia Union pour la Nation Congolaise.",
+    "interfederations/rdc": "Mukanda wa bafederesoni wa UNC mu mabuka a RDC.",
+    "interfederations/diaspora": "Mukanda wa bafederesoni wa UNC mu diaspora.",
+    "nos-actions/jeunesse": "Mikenji ya UNC bua meji, dikalaku ne dibuela dia bansongalume.",
+    "nos-actions/femmes": "Mikenji ya UNC bua dibuela ne mabaku a bakaji.",
+    "nos-actions/developpement": "Malu a UNC bua bima bia mudimu ne dikolesha dia mima mu miaba.",
+    actualites: "Malu a mu tshimfuanyi a mashindidi, miaba ne bukenji bia bena ditunga.",
+    "actualites/communiques": "Malu ne biamu bia kubisha mayisha a UNC.",
+    "actualites/discours": "Malu ne mikanda ya mayisha ya Union pour la Nation Congolaise.",
+    structures: "Tangila bikondo ne bulongolodi bua UNC mu Ditunga dia Kongu wa Demokratiki.",
+    medias: "Mifwanikishi ne malu a media bua malu ne mikenji ya UNC.",
+    agenda: "Malu a bisangilu bia Union pour la Nation Congolaise; matuku adi abikwa panyima pa dibaka dia badi bakontolola.",
+    ressources: "Mikanda ne mishindu ya mikanda ya tshitupa ya Union pour la Nation Congolaise.",
+    donner: "Dibeji dia kupesha lusadisu pa Internet dia Union pour la Nation Congolaise.",
+    rejoindre: "Tangila mushindu wa kudija mu mudimu wa bantu ba Union pour la Nation Congolaise.",
+    contact: "Kuambilayi Union pour la Nation Congolaise.",
+    recherche: "Kukeba malu pa site ya Union pour la Nation Congolaise.",
+    "mentions-legales": "Mayisha a mikenji a site ya Union pour la Nation Congolaise.",
+    "politique-de-confidentialite": "Malu a dibumbulu ne bosadile dada pa site wa UNC.",
+    accessibilite: "Malu a bukuatshishi bua site ya Union pour la Nation Congolaise.",
+  },
+} satisfies PageDescriptionTranslations;
 
 export function getPageTitle(key: string, locale: Locale): string {
-  return navTranslations[locale]?.[key]?.title ?? pageTitles[key] ?? key;
+  if (Object.prototype.hasOwnProperty.call(pageTitles, key)) {
+    return pageTitleTranslations[locale][key as PageTitleKey];
+  }
+  return key;
 }
 
 export function getPageDescription(route: string, locale: Locale): string {
-  return navTranslations[locale]?.[route]?.description ?? pageDescriptions[route] ?? "";
+  if (Object.prototype.hasOwnProperty.call(pageDescriptions, route)) {
+    return pageDescriptionTranslations[locale][route as PageDescriptionRoute];
+  }
+  return "";
+}
+
+for (const locale of locales) {
+  for (const key of Object.keys(pageTitles) as PageTitleKey[]) {
+    if (!pageTitleTranslations[locale][key]?.trim()) {
+      throw new Error(`Missing ${locale} page title for "${key}"`);
+    }
+  }
+  for (const route of Object.keys(pageDescriptions) as PageDescriptionRoute[]) {
+    if (!pageDescriptionTranslations[locale][route]?.trim()) {
+      throw new Error(`Missing ${locale} page description for "${route}"`);
+    }
+  }
 }

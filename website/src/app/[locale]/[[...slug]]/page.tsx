@@ -2,15 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getPageDescription, getPageTitle } from "@/data/navigation";
-import { getLocalizedNews, news } from "@/data/news";
-import { siteDescription, siteName, siteUrl } from "@/lib/site";
+import { getSiteDescription, siteName, siteUrl } from "@/lib/site";
 import { PageHero } from "@/components/PageHero";
-import { StructuresPage } from "@/components/pages/StructuresPage";
 import { HomePage } from "@/components/pages/HomePage";
 import {
-  PartyOverviewPage,
   HistoryPage,
-  VisionPage,
   DirectionPage,
   SecretaryGeneralPage,
 } from "@/components/pages/PartyPages";
@@ -20,23 +16,13 @@ import {
   InterfederationPage,
   SpecializedBranchesPage,
 } from "@/components/pages/PoliticalPages";
-import { ActionPage, DevelopmentPage } from "@/components/pages/ActionPages";
-import {
-  NewsPage,
-  MediaPage,
-  CommuniquesPage,
-  SpeechesPage,
-} from "@/components/pages/EditorialPages";
+import { NewsPage } from "@/components/pages/EditorialPages";
 import {
   MembershipPage,
   ContactPage,
   SearchPage,
 } from "@/components/pages/EngagementPages";
-import {
-  AgendaPage,
-  ResourcesPage,
-  GenericInstitutionalPage,
-} from "@/components/pages/InstitutionalPages";
+import { ResourcesPage, GenericInstitutionalPage } from "@/components/pages/InstitutionalPages";
 
 type LocalizedPageParams = {
   locale: string;
@@ -49,18 +35,19 @@ export async function generateMetadata({
   params: Promise<LocalizedPageParams>;
 }): Promise<Metadata> {
   const { locale, slug = [] } = await params;
-  const validRoute = isLocale(locale) && (slug.length === 0 || isSupportedRoute(slug));
-  const articleMatch = slug[0] === "actualites" ? slug[1]?.match(/^article-(\d+)$/) : null;
-  const article = articleMatch ? getLocalizedNews(locale as Locale)[Number(articleMatch[1]) - 1] : undefined;
+  const validLocale = isLocale(locale);
+  const validRoute = validLocale && (slug.length === 0 || isSupportedRoute(slug));
   const route = slug.join("/");
-  const title = slug.length === 0
+  const title = slug.length === 0 || !validLocale
     ? undefined
-    : article?.title ?? getPageTitle(slug.at(-1) ?? "", locale as Locale);
-  const description = article?.summary ?? getPageDescription(route, locale as Locale) ?? siteDescription;
+    : getPageTitle(slug.at(-1) ?? "", locale);
+  const description = validLocale
+    ? getPageDescription(route, locale) || getSiteDescription(locale)
+    : getSiteDescription("fr");
   const canonicalPath = `/fr${slug.length ? `/${slug.join("/")}` : ""}`;
   const canonicalUrl = siteUrl ? new URL(canonicalPath, siteUrl).toString() : undefined;
   const socialImage = siteUrl
-    ? new URL(article?.image ?? "/images/hero/home-hero.jpg", siteUrl).toString()
+    ? new URL("/images/hero/home-hero.jpg", siteUrl).toString()
     : undefined;
   const shouldIndex = locale === "fr" && validRoute && slug[0] !== "recherche";
 
@@ -69,7 +56,7 @@ export async function generateMetadata({
     description,
     ...(canonicalUrl ? { alternates: { canonical: canonicalUrl } } : {}),
     openGraph: {
-      type: article ? "article" : "website",
+      type: "website",
       siteName,
       title: title ? `${title} | UNC` : siteName,
       description,
@@ -130,18 +117,6 @@ export default async function LocalizedPage({
     ? categoryParam[0]
     : categoryParam;
 
-  if (slug[0] === "structures") {
-    return <StructuresPage locale={locale as Locale}/>;
-  }
-
-  if (slug[0] === "le-parti" && slug.length === 1) {
-    return <PartyOverviewPage prefix={prefix} locale={locale as Locale}/>;
-  }
-
-  if (slug[0] === "nos-actions" && slug[1] === "developpement") {
-    return <DevelopmentPage prefix={prefix} locale={locale as Locale}/>;
-  }
-
   return (
     <>
       {!usesCustomHero(slug) && <PageHero slug={slug} prefix={prefix} locale={locale as Locale}/>}
@@ -151,7 +126,6 @@ export default async function LocalizedPage({
 }
 
 function usesCustomHero(slug: string[]) {
-  if (slug[0] === "nos-actions") return true;
   if (slug[0] === "le-parti" && slug[1] === "histoire") return true;
   if (slug[0] === "le-parti" && ["direction","secretariat-general","organisation"].includes(slug[1])) return true;
   if (["nos-elus","branches-specialisees","interfederations","ressources"].includes(slug[0])) return true;
@@ -163,29 +137,17 @@ function usesCustomHero(slug: string[]) {
 
 function isSupportedRoute(slug: string[]) {
   if (slug[0] === "le-parti") {
-    return slug.length === 1 || ["histoire","vision","projet-de-societe","direction","secretariat-general","organisation"].includes(slug[1]);
+    return slug.length === 2 && ["histoire","direction","secretariat-general","organisation"].includes(slug[1]);
   }
   if (slug[0] === "interfederations") {
     return slug.length === 2 && ["diaspora","rdc"].includes(slug[1]);
   }
-  if (slug[0] === "nos-actions") {
-    return slug.length === 2 && ["jeunesse","femmes","developpement"].includes(slug[1]);
-  }
-  if (slug[0] === "structures") {
-    return slug.length === 1;
-  }
   if (slug[0] === "actualites") {
-    const articleNumber = Number(slug[1]?.slice(8));
-    return slug.length === 1 ||
-      ["communiques","discours"].includes(slug[1]) ||
-      (slug.length === 2 &&
-        /^article-\d+$/.test(slug[1]) &&
-        articleNumber >= 1 &&
-        articleNumber <= news.length);
+    return slug.length === 1;
   }
 
   return slug.length === 1 && [
-    "medias","agenda","ressources","donner","rejoindre","contact","recherche",
+    "ressources","donner","rejoindre","contact","recherche",
     "nos-elus","branches-specialisees","mentions-legales","politique-de-confidentialite","accessibilite",
   ].includes(slug[0]);
 }
@@ -206,29 +168,16 @@ function ContentPage({
   if (slug[0] === "le-parti") {
     const section = slug[1];
     if (section === "histoire") return <HistoryPage prefix={prefix} locale={locale}/>;
-    if (section === "vision") return <VisionPage prefix={prefix} locale={locale}/>;
-    if (section === "direction") return <DirectionPage/>;
-    if (section === "secretariat-general") return <SecretaryGeneralPage/>;
+    if (section === "direction") return <DirectionPage locale={locale}/>;
+    if (section === "secretariat-general") return <SecretaryGeneralPage locale={locale}/>;
     if (section === "organisation") return <OrganizationPage/>;
   }
 
-  if (slug[0] === "nos-actions") {
-    if (slug[1] === "jeunesse") return <ActionPage kind="youth" prefix={prefix} locale={locale}/>;
-    if (slug[1] === "femmes") return <ActionPage kind="women" prefix={prefix} locale={locale}/>;
-  }
-
   if (slug[0] === "actualites") {
-    if (slug[1] === "communiques") return <CommuniquesPage locale={locale}/>;
-    if (slug[1] === "discours") return <SpeechesPage locale={locale}/>;
-    if (slug.length === 2 && /^article-\d+$/.test(slug[1])) {
-      return <NewsPage prefix={prefix} articleIndex={Number(slug[1].slice(8))} locale={locale}/>;
-    }
     return <NewsPage prefix={prefix} categorySlug={categorySlug} locale={locale}/>;
   }
 
-  if (slug[0] === "medias") return <MediaPage locale={locale}/>;
-  if (slug[0] === "agenda") return <AgendaPage locale={locale}/>;
-  if (slug[0] === "ressources") return <ResourcesPage/>;
+  if (slug[0] === "ressources") return <ResourcesPage locale={locale}/>;
   if (slug[0] === "nos-elus") return <ElectedOfficialsPage locale={locale}/>;
   if (slug[0] === "branches-specialisees") return <SpecializedBranchesPage/>;
   if (slug[0] === "interfederations") return <InterfederationPage region={slug[1] as "rdc" | "diaspora"} locale={locale}/>;
