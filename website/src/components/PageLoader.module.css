@@ -11,8 +11,8 @@
   color: #fff;
   opacity: 1;
   transition:
-    opacity 1600ms cubic-bezier(.42, 0, .58, 1),
-    visibility 0s linear 1600ms;
+    opacity 1200ms cubic-bezier(.42, 0, .58, 1),
+    visibility 0s linear 1200ms;
 }
 
 .exiting {

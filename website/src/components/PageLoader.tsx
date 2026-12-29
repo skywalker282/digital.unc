@@ -14,11 +14,11 @@ export function PageLoader() {
     ).matches;
     const exitTimer = window.setTimeout(
       () => setExiting(true),
-      reducedMotion ? 500 : 3400,
+      reducedMotion ? 500 : 1800,
     );
     const removeTimer = window.setTimeout(
       () => setVisible(false),
-      reducedMotion ? 650 : 5000,
+      reducedMotion ? 650 : 3000,
     );
 
     return () => {

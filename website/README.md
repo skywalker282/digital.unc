@@ -11,7 +11,7 @@ Site institutionnel de l’Union pour la Nation Congolaise, construit avec Next.
 - Mise en page asymétrique, structurée et responsive
 - Composants accessibles avec navigation au clavier
 - Loader plein écran rouge avec logo UNC et réseaux sociaux, affiché pendant
-  cinq secondes à chaque rechargement
+  trois secondes à chaque rechargement
 - Support des racines FR, EN, LN, SW, KG et LU
 
 ## Navigation et contenu
