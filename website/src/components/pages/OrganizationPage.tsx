@@ -17,7 +17,7 @@ const organs = [
   },
   {
     number: "03",
-    image: "/images/leadership/vital-kamerhe.png",
+    image: "/images/leadership/vital-kamerhe-president.png",
   },
   {
     number: "04",

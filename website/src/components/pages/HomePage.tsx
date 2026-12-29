@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getLocalizedHistory } from "@/data/history";
 import { getLocalizedNews } from "@/data/news";
+import { HeroCarousel } from "@/components/HeroCarousel";
 import { getMessages } from "@/i18n/messages";
 import type { Locale } from "@/i18n/config";
 
@@ -22,9 +23,24 @@ export function HomePage({ prefix, locale = "fr" }: { prefix: string; locale?: L
 
 function Hero({ prefix, locale }: { prefix: string; locale: Locale }) {
   const t = getMessages(locale);
+  const slides = [
+    {
+      src: "/images/hero/unc-press-statement.png",
+      alt: "Vital Kamerhe et un autre responsable politique lors d’une déclaration devant la presse, devant un visuel de l’UNC.",
+    },
+    {
+      src: "/images/hero/unc-president-session.png",
+      alt: "Vital Kamerhe assis à une tribune lors d’une intervention devant des micros.",
+    },
+    {
+      src: "/images/hero/unc-supporters-rally.png",
+      alt: "Une foule de partisans de l’UNC rassemblée autour d’une banderole en soutien à Vital Kamerhe.",
+    },
+  ];
+
   return (
     <section className="hero">
-      <Image src="/images/hero/home-hero.jpg" alt={t("home.heroImageAlt")} fill priority sizes="100vw" className="hero-image" />
+      <HeroCarousel slides={slides} />
       <div className="hero-shade" />
       <div className="hero-stripe" />
       <div className="container hero-content">
@@ -36,7 +52,6 @@ function Hero({ prefix, locale }: { prefix: string; locale: Locale }) {
           <Link href={`${prefix}/le-parti/histoire`} className="button button-white">{t("home.ourHistory")}</Link>
         </div>
       </div>
-      <div className="hero-number">01 <span>/ 06</span></div>
     </section>
   );
 }
@@ -74,7 +89,7 @@ function HomeLeadership({ prefix, locale }: { prefix: string; locale: Locale }) 
         <figure className="home-leader-portrait">
           <div className="home-portrait-accent" />
           <Image
-            src="/images/leadership/vital-kamerhe.png"
+            src="/images/leadership/vital-kamerhe-president.png"
             alt={t("home.leaderImageAlt")}
             fill
             sizes="(max-width: 760px) 100vw, 38vw"

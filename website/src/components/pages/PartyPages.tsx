@@ -1025,7 +1025,7 @@ export function DirectionPage({ locale = "fr" }: { locale?: Locale } = {}) {
       role={content.role}
       sectionLabel={content.section}
       summary={content.summary}
-      image="/images/leadership/vital-kamerhe.png"
+      image="/images/leadership/vital-kamerhe-president.png"
       initials="VK"
       details={content.details.map(([label, value]) => ({ label, value }))}
       visionTitle={content.visionTitle}
