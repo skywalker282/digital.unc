@@ -1,11 +1,16 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Manrope, Inter } from "next/font/google";
 import { siteDescription, siteName, siteUrl } from "@/lib/site";
 import { PageLoader } from "@/components/PageLoader";
+import { PwaInstallPrompt } from "@/components/PwaInstallPrompt";
 import "./globals.css";
 
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+
+export const viewport: Viewport = {
+  themeColor: "#c71932",
+};
 
 const socialImage = siteUrl
   ? new URL("/images/hero/home-hero.jpg", siteUrl).toString()
@@ -15,7 +20,7 @@ export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: siteUrl } : {}),
   title: { default: "UNC — Union pour la Nation Congolaise", template: "%s | UNC" },
   description: siteDescription,
-  applicationName: siteName,
+  applicationName: "MyUNC",
   authors: [{ name: siteName }],
   creator: siteName,
   publisher: siteName,
@@ -28,9 +33,17 @@ export const metadata: Metadata = {
     "développement national",
   ],
   icons: {
-    icon: [{ url: "/images/brand/logo.png", type: "image/png" }],
-    shortcut: "/images/brand/logo.png",
-    apple: "/images/brand/logo.png",
+    icon: [
+      { url: "/icons/myunc-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icons/myunc-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/icons/myunc-192.png",
+    apple: [{ url: "/icons/myunc-180.png", type: "image/png", sizes: "180x180" }],
+  },
+  appleWebApp: {
+    capable: true,
+    title: "MyUNC",
+    statusBarStyle: "black-translucent",
   },
   openGraph: {
     type: "website",
@@ -68,6 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <PageLoader />
+        <PwaInstallPrompt />
         {children}
       </body>
     </html>

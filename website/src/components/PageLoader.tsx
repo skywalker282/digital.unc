@@ -33,7 +33,7 @@ export function PageLoader() {
     <div
       className={`${styles.loader}${exiting ? ` ${styles.exiting}` : ""}`}
       role="status"
-      aria-label="Chargement du site UNC"
+      aria-label="Chargement de MyUNC"
     >
       <div className={styles.glow} aria-hidden="true" />
       <div className={styles.rings} aria-hidden="true">
@@ -49,6 +49,7 @@ export function PageLoader() {
           height={222}
           priority
         />
+        <span className={styles.appName}>MyUNC</span>
         <a className={styles.website} href="https://www.unc.cd" target="_blank" rel="noreferrer">
           www.unc.cd
         </a>

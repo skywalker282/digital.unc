@@ -1056,7 +1056,7 @@ export function SecretaryGeneralPage({ locale = "fr" }: { locale?: Locale } = {}
       visionTitle={content.visionTitle}
       visionCopy={content.visionCopy}
       values={content.values.map(([title, description]) => ({ title, description }))}
-      socials={[]}
+      socials={[{ label: "X · Billy Kambale", href: "https://x.com/BillyKambale1" }]}
       sources={[
         { label: `${partyCopy[locale].profile[12]} · Banque africaine de développement`, href: "https://aec.afdb.org/fr/speakers/billy-eraston-kambale-tsongo" },
         { label: `${partyCopy[locale].profile[12]} (Wikipédia)`, href: "https://fr.wikipedia.org/wiki/Billy_Kambale" },

@@ -8,8 +8,7 @@
   place-items: center;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 45%, #e5324b 0%, transparent 48%),
-    linear-gradient(135deg, #ae1027 0%, #cf1933 52%, #a91028 100%);
+    #c71932;
   color: #fff;
   opacity: 1;
   transition:
@@ -80,6 +79,17 @@
   letter-spacing: .08em;
   line-height: 1;
   text-decoration: none;
+}
+
+.appName {
+  margin-top: -18px;
+  color: #fff;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 .website:hover,

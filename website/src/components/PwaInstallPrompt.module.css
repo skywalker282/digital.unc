@@ -1,0 +1,201 @@
+.prompt {
+  position: fixed;
+  z-index: 95;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: max(24px, env(safe-area-inset-left));
+  display: grid;
+  width: min(620px, calc(100% - 48px));
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  margin-inline: auto;
+  padding: 22px 24px;
+  border: 1px solid #e8e4df;
+  border-top: 3px solid var(--red);
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: 0 18px 55px #19191926;
+  animation: prompt-enter 420ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.icon {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px #19191918;
+}
+
+.copy {
+  min-width: 0;
+  padding-right: 22px;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--red);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+
+.copy h2 {
+  margin: 0;
+  font-family: var(--font-manrope);
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.copy p {
+  margin: 5px 0 0;
+  color: var(--grey);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.install {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--red);
+  color: white;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.install:hover {
+  transform: translateY(-1px);
+  background: var(--deep);
+}
+
+.install:focus-visible,
+.close:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.install:disabled {
+  cursor: wait;
+  opacity: .75;
+}
+
+.install svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--grey);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--red);
+}
+
+.close svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+@keyframes prompt-enter {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 620px) {
+  .prompt {
+    width: calc(100% - 32px);
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 19px 16px;
+  }
+
+  .icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .copy h2 {
+    font-size: 15px;
+  }
+
+  .copy p {
+    font-size: 11px;
+  }
+
+  .eyebrow {
+    max-width: 210px;
+    font-size: 8px;
+  }
+
+  .install {
+    min-height: 40px;
+    padding-inline: 11px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 400px) {
+  .prompt {
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+
+  .icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .install {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prompt {
+    animation: none;
+  }
+
+  .install {
+    transition: none;
+  }
+}
